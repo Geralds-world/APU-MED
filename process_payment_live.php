@@ -29,7 +29,8 @@ if (!isset($data['cart']) || !isset($data['total']) || !isset($data['customer'])
 $cart = $data['cart'];
 $total = $data['total'];
 $customer = $data['customer'];
-$deliveryInfo = $data['deliveryInfo'] ?? [];
+$deliveryInfo = $data['deliveryInfo'] ?? '';
+$paymentMethod = $data['paymentMethod'] ?? '';
 
 // Generate sequential order number APU-001, APU-002, etc
 $counterFile = 'order_counter.txt';
@@ -54,15 +55,18 @@ foreach ($cart as $item) {
     $whatsappMsg .= $item['qty'] . "x " . $item['name'] . " — R" . number_format($item['price'] * $item['qty'], 2) . "\n";
 }
 
-$whatsappMsg .= "\n*Delivery Price:* R" . number_format($deliveryPrice, 2) . "\n";
+$whatsappMsg .= "*Delivery:* " . $deliveryInfo . "\n\n";
+
+$whatsappMsg .= "*Payment Method:* " . $paymentMethod . "\n\n";
+
 $whatsappMsg .= "*TOTAL TO PAY:* R" . number_format($total, 2) . "\n\n";
 
 $whatsappMsg .= "*Customer Info:*\n";
 $whatsappMsg .= "Name: " . ($customer['name'] ?? 'N/A') . "\n";
 $whatsappMsg .= "Phone: " . ($customer['phone'] ?? 'N/A') . "\n";
-$whatsappMsg .= "Address: " . ($customer['address'] ?? 'N/A') . "\n\n";
+$whatsappMsg .= "Address: " . ($customer['address'] ?? 'N/A') . ", " . ($customer['area'] ?? '') . ", " . ($customer['postal'] ?? '') . "\n\n";
 
-$whatsappMsg .= "Thank you for choosing us " . ($customer['name'] ?? 'valued customer') . ", we will send you the payment link shortly!\n\n";
+$whatsappMsg .= "Thank you for choosing us " . ($customer['name'] ?? 'valued customer') . "!\n\n";
 $whatsappMsg .= "Kind regards\nAPU-MED Team";
 
 // Return success response with WhatsApp link

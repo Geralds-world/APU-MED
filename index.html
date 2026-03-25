@@ -406,6 +406,7 @@ header h2{font-size:1.5rem}
     <button onclick="filterByCategory('refills')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">📋 Refills</button>
     <button onclick="filterByCategory('emergency')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🚑 Disposable & Emergency</button>
     <button onclick="filterByCategory('tools')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🔧 Tools</button>
+    
     <button onclick="filterByCategory('disinfectants')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🧼 Disinfectants</button>
     <button onclick="filterByCategory('plasters')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🩹 Plasters</button>
     <button onclick="filterByCategory('tattoo')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🎨 Tattoo Supplies</button>
@@ -493,7 +494,11 @@ header h2{font-size:1.5rem}
 <div class="cart" id="cart">
   <h3>Your Cart</h3>
   <div id="cartItems"></div>
-  <p>Total: <strong style="color:#14b8a6">R<span id="total">0</span></strong></p>
+  <div id="cartSummary">
+    <p>Subtotal: <strong style="color:#14b8a6">R<span id="subtotal">0</span></strong></p>
+    <p id="deliveryLine" style="display:none">Delivery: <strong style="color:#14b8a6">FREE</strong></p>
+    <p>Total: <strong style="color:#14b8a6">R<span id="total">0</span></strong></p>
+  </div>
   <p class="warning" id="warning"></p>
   <button class="btn" onclick="openDeliveryForm()">Proceed to Payment</button>
   <button class="btn" style="background:linear-gradient(90deg,#64748b,#9ca3af);margin-top:10px" onclick="closeCart()">Close Cart</button>
@@ -534,24 +539,18 @@ header h2{font-size:1.5rem}
       <input type="text" id="deliveryArea" placeholder="e.g., Knoppieslaagte" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:.3s" onfocus="this.style.borderColor='#0ea5a4'" onblur="this.style.borderColor='#e2e8f0'">
     </div>
 
-    <div style="margin-bottom:25px;padding:15px;background:#f0fdf4;border-left:4px solid #10b981;border-radius:6px">
-      <p style="color:#166534;font-size:0.95rem;margin:0"><strong>ℹ️ Mnandi Area:</strong> Pick-up FREE or Courier from R50</p>
-    </div>
+    <!-- Payment method options removed as requested -->
 
     <label style="display:block;margin-bottom:15px;color:#334155;font-weight:600">Delivery Method *</label>
     <div style="display:grid;gap:12px;margin-bottom:25px">
       <label style="display:flex;align-items:center;padding:12px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:.3s" onmouseover="this.style.borderColor='#0ea5a4'" onmouseout="this.style.borderColor='#e2e8f0'">
-        <input type="radio" name="delivery" value="pickup" onclick="updateDeliveryEstimate()" style="margin-right:12px;cursor:pointer">
+        <input type="radio" name="delivery" value="pickup" style="margin-right:12px;cursor:pointer">
         <span><strong>📍 Pick-up (FREE)</strong><br><span style="font-size:0.9rem;color:#64748b">Mnandi area - will be shared via WhatsApp</span></span>
       </label>
       <label style="display:flex;align-items:center;padding:12px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:.3s" onmouseover="this.style.borderColor='#0ea5a4'" onmouseout="this.style.borderColor='#e2e8f0'">
-        <input type="radio" name="delivery" value="courier" onclick="updateDeliveryEstimate()" style="margin-right:12px;cursor:pointer">
-        <span><strong>📦 Courier Delivery</strong><br><span style="font-size:0.9rem;color:#64748b">Estimated fee will show below</span></span>
+        <input type="radio" name="delivery" value="delivery" style="margin-right:12px;cursor:pointer">
+        <span><strong>🚚 Delivery</strong><br><span style="font-size:0.9rem;color:#64748b">Price will be discussed via WhatsApp</span></span>
       </label>
-    </div>
-
-    <div id="courierEstimate" style="margin-bottom:25px;padding:15px;background:#fef3c7;border-left:4px solid #f59e0b;border-radius:6px;display:none">
-      <p style="color:#92400e;font-size:0.95rem;margin:0"><strong>📦 Estimated Courier Fee:</strong> <span id="estimateText">Based on your location (Mnandi: R50, Nearby: R100, Far: R200)</span></p>
     </div>
 
     <p id="deliveryWarning" style="color:#dc2626;margin-bottom:15px;font-weight:600;text-align:center"></p>
@@ -585,6 +584,7 @@ header h2{font-size:1.5rem}
 <script>
 const SELLER_WHATSAPP = "27723356685";
 const MIN_ORDER = 80;
+const deliveryFee = 100; // Configurable delivery fee
 const YOCO_BASE_LINK = "https://pay.yoco.com/apocalypse-unit";
 
 /* -------------------- ORDER REFERENCE -------------------- */
@@ -607,7 +607,9 @@ const productCategories = {
     {name:"Hikers First Aid Kit",price:325},
     {name:"Household First Aid Kit",price:450},
     {name:"ParaGear Tactical Pack - Basic (20 items)",price:480},
-    {name:"Emergency Roadside Kit - Small (33 items)",price:850}
+    {name:"Emergency Roadside Kit - Small (33 items)",price:850},
+    {name:"Chemical/Acid PVC Bag spill kit",price:860,options:["25L","45L","75L"],optionLabel:"Size",priceRange:{"25L":860,"45L":1672,"75L":2014},image:"spill-kit"},
+    {name:"Eye wash station + metal box + distilled water",price:394,options:["Distilled water","Sodium chloride"],optionLabel:"Water Type",image:"eye-station"}
   ],
   onthego: [
     {name:"Travel On-The-Go Pack",price:150},
@@ -624,6 +626,8 @@ const productCategories = {
   ],
   emergency: [
     // Trauma & Emergency items
+    {name:"Emergency eye wash bottle - 250ML with eye bath top",price:28,image:"eye-wash"},
+    {name:"Dromex - Green Chemical Nitrile Gloves - L & XL",price:36,image:"chemical-gloves"},
     {name:"50mm Bandage",price:3.5},
     {name:"75mm Bandage",price:4},
     {name:"100mm Bandage",price:5},
@@ -689,7 +693,9 @@ const productCategories = {
     {name:"50pc AirStrip Plaster",price:25},
     {name:"Assorted Plasters Box 20pc (5 Different Sizes)",price:25},
     {name:"Neon Plasters Box 40pc",price:25},
-    {name:"Non Woven Plaster 5cm x 5m",price:30}
+    {name:"Non Woven Plaster 5cm x 5m",price:30},
+    {name:"Dressing Strips 10cm x 6cm (10pc)",price:35},
+    {name:"Hypoallergenic Plasters 19x72mm (20pc)",price:35}
   ],
   tattoo: [
     {name:"Alcohol Swabs 10/packet",price:3.50},
@@ -718,9 +724,20 @@ const productCategories = {
     {name:"Bioscrub 500ml Antiseptic skin cleanser",price:100},
     {name:"D-Bac 500ml hand disinfectant",price:95}
   ],
+  pestcontrol: [
+    {name:"Emergency eye wash bottle - 250ML with eye bath top",price:28,image:"eye-wash"},
+    {name:"Chemical/Acid PVC Bag spill kit",price:860,options:["25L","45L","75L"],optionLabel:"Size",priceRange:{"25L":860,"45L":1672,"75L":2014},image:"spill-kit"},
+    {name:"Dromex - Green Chemical Nitrile Gloves - L & XL",price:36,image:"chemical-gloves"},
+    {name:"Eye wash station + metal box + distilled water",price:394,options:["Distilled water","Sodium chloride"],optionLabel:"Water Type",image:"eye-station"},
+    {name:"Sodium chloride 0.9% 1L bottle",price:65,image:""},
+    {name:"Distilled water 1L bottle",price:68,image:""}
+  ],
+  
   disinfectants: [
     {name:"Bioscrub 500ml Antiseptic skin cleanser",price:100},
-    {name:"D-Bac 500ml hand disinfectant",price:95}
+    {name:"D-Bac 500ml hand disinfectant",price:95},
+    {name:"Sodium chloride 0.9% 1L bottle",price:65},
+    {name:"Distilled water 1L bottle",price:68}
   ]
 };
 
@@ -808,7 +825,15 @@ const imageMap = {
   "Extra long Boo Boo Plaster - 12cm (singles)": "images/Extra long Boo Boo plaster - 12cm.png",
   "First Aid Box (wall mount or hand-held)": "images/First aid box.png",
   "Non Woven Plaster 5cm x 5m": "images/Non woven plaster - 5cm x 5m.png",
-  "Outdoor Aluminum Clips": "images/Outdoor Aluminum Clips.png"
+  "Outdoor Aluminum Clips": "images/Outdoor Aluminum Clips.png",
+  "Dressing Strips 10cm x 6cm (10pc)": "images/Smile-dressing.png",
+  "Hypoallergenic Plasters 19x72mm (20pc)": "images/Smile-hypoallergenic.png",
+  "Emergency eye wash bottle - 250ML with eye bath top": "images/Eye-wash.png",
+  "Chemical/Acid PVC Bag spill kit": "images/Spill-kit.PNG",
+  "Dromex - Green Chemical Nitrile Gloves - L & XL": "images/Chemical-gloves.png",
+  "Eye wash station + metal box + distilled water": "images/Eye-station.PNG",
+  "Sodium chloride 0.9% 1L bottle": "images/Sodium-chloride.PNG",
+  "Distilled water 1L bottle": "images/Distilled-water.PNG"
 };
 
 function getProductImage(productName){
@@ -890,6 +915,22 @@ function filterByCategory(category){
     });
     document.getElementById('tattooSection').style.display = 'block';
     renderProductCategory('tattoo', 'tattooList');
+  } else if(category === 'pestcontrol'){
+    // Show items relevant to pest control across their logical categories (no dedicated section)
+    const pestNames = (productCategories['pestcontrol'] || []).map(p => p.name);
+    allCategories.forEach(cat => {
+      if(cat === 'tattoo' || cat === 'pestcontrol') return;
+      const containerId = getCategoryContainerId(cat);
+      const container = document.getElementById(containerId);
+      const filtered = (productCategories[cat] || []).filter(p => pestNames.includes(p.name));
+      if(filtered.length > 0){
+        renderProducts(filtered, containerId, cat);
+        container.parentElement.style.display = 'block';
+      } else {
+        container.parentElement.style.display = 'none';
+      }
+    });
+    document.getElementById('tattooSection').style.display = 'none';
   } else {
     allCategories.forEach(cat => {
       const containerId = getCategoryContainerId(cat);
@@ -918,8 +959,9 @@ function updateCategoryButtons(){
       '📋 refills': activeCategory === 'refills',
       '🚑 disposable & emergency': activeCategory === 'emergency',
       '🔧 tools': activeCategory === 'tools',
-      '� disinfectants': activeCategory === 'disinfectants',
-      '�🩹 plasters': activeCategory === 'plasters',
+      '🐜 pest control': activeCategory === 'pestcontrol',
+      ' disinfectants': activeCategory === 'disinfectants',
+      '🩹 plasters': activeCategory === 'plasters',
       '🎨 tattoo supplies': activeCategory === 'tattoo'
     };
     return catMap[text];
@@ -974,14 +1016,15 @@ function renderProducts(products, containerId, categoryKey){
       <div class="${productClass}" data-category="${categoryKey}" data-idx="${idx}" style="position:relative;padding-top:8px">
         <img src="${imageUrl}" alt="${p.name}">
         <h4>${p.name}</h4>
-        <strong>${priceDisplay}</strong>`;
+        <strong id="${productId}-price">${priceDisplay}</strong>`;
     
     if(p.options && p.options.length > 0){
       productHTML += `
-        <select id="${productId}-select" style="width:100%;padding:8px;border:1px solid #e2e8f0;border-radius:6px;margin-top:10px">
+        <select id="${productId}-select" data-name="${p.name.replace(/"/g,'&quot;')}" onchange="onOptionChange('${productId}','${categoryKey}')" style="width:100%;padding:8px;border:1px solid #e2e8f0;border-radius:6px;margin-top:10px">
           <option value="">Choose ${p.optionLabel || "Option"}...</option>`;
       p.options.forEach(opt => {
-        productHTML += `<option value="${opt}">${opt}</option>`;
+        const optPrice = p.priceRange && p.priceRange[opt] ? ` — R${p.priceRange[opt]}` : '';
+        productHTML += `<option value="${opt}">${opt}${optPrice}</option>`;
       });
       productHTML += `</select>`;
     }
@@ -1002,6 +1045,20 @@ function renderProducts(products, containerId, categoryKey){
   }).join("");
 }
 
+function onOptionChange(productId, categoryKey){
+  const sel = document.getElementById(`${productId}-select`);
+  const val = sel ? sel.value : '';
+  const name = sel ? sel.dataset.name : '';
+  const product = (productCategories[categoryKey] || []).find(p => p.name === name);
+  if(!product) return;
+  let display = product.onRequest ? 'Price on Request' : (product.price ? `R${product.price.toFixed(2)}` : '');
+  if(product.priceRange && product.priceRange[val]){
+    display = `R${product.priceRange[val].toFixed(2)}`;
+  }
+  const priceEl = document.getElementById(`${productId}-price`);
+  if(priceEl) priceEl.textContent = display;
+}
+
 function renderAllProducts(){
   // Show all regular categories, hide tattoo
   allCategories.forEach(cat => {
@@ -1018,6 +1075,7 @@ function renderAllProducts(){
   renderProductCategory('refills', 'refillsList');
   renderProductCategory('emergency', 'emergencyList');
   renderProductCategory('tools', 'toolsList');
+  // pestcontrol has no dedicated main section; its items are shown within their logical categories
   renderProductCategory('disinfectants', 'disinfectantsList');
   renderProductCategory('plasters', 'plastersList');
 }
@@ -1028,11 +1086,13 @@ function renderProductCategory(categoryKey, containerId){
 }
 
 function addToCartWithOption(categoryKey, idx, name){
-  const product = productCategories[categoryKey][idx];
+  // find product by name to handle filtered lists where idx may not match original index
+  const product = (productCategories[categoryKey] || []).find(p => p.name === name) || productCategories[categoryKey][idx];
   const price = product.price;
   const priceRange = product.priceRange;
   
-  const productId = `${categoryKey}-${idx}`;
+  const containerId = getCategoryContainerId(categoryKey);
+  const productId = `${containerId}-${idx}`;
   const btn = document.getElementById(`btn-${productId}`);
   if(btn){
     const originalText = btn.textContent;
@@ -1086,9 +1146,9 @@ function addToCartWithOption(categoryKey, idx, name){
 }
 
 function renderCart(){
-  let total=0;
-  cartItems.innerHTML=cart.map((i,idx)=>{
-    const sub=i.qty*i.price; total+=sub;
+  let subtotal = 0;
+  cartItems.innerHTML = cart.map((i, idx) => {
+    const sub = i.qty * i.price; subtotal += sub;
     return `<div class="cart-item">
       <div class="cart-item-info"><strong>${i.qty}x</strong> ${i.name} — <span style="color:#14b8a6">R${sub.toFixed(2)}</span></div>
       <div style="display:flex;gap:6px;align-items:center">
@@ -1098,8 +1158,20 @@ function renderCart(){
       </div>
     </div>`;
   }).join("");
-  totalEl.textContent=total.toFixed(2);
-  warningEl.textContent=total<MIN_ORDER?`Minimum order is R${MIN_ORDER}`:"";
+
+  const delivery = subtotal >= 850 ? 0 : 0; // Delivery cost handled manually for under 850
+  const total = subtotal;
+
+  document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+  const deliveryLine = document.getElementById('deliveryLine');
+  if (subtotal >= 850) {
+    deliveryLine.style.display = 'block';
+  } else {
+    deliveryLine.style.display = 'none';
+  }
+  totalEl.textContent = total.toFixed(2);
+  warningEl.textContent = total < MIN_ORDER ? `Minimum order is R${MIN_ORDER}` : "";
+  warningEl.textContent = total < MIN_ORDER ? `Minimum order is R${MIN_ORDER}` : "";
 }
 
 function increaseQty(idx){
@@ -1485,21 +1557,6 @@ function isMnandiArea(postal,area){
   return postal==='0157' || area.includes('knoppieslaagte');
 }
 
-function updateDeliveryEstimate(){
-  const delivery=document.querySelector('input[name="delivery"]:checked')?.value;
-  const estimate=document.getElementById('courierEstimate');
-  if(delivery==='courier'){
-    estimate.style.display='block';
-  }else{
-    estimate.style.display='none';
-  }
-}
-
-function getCourierFee(postal,area){
-  if(isMnandiArea(postal,area)) return 50;
-  return 100;
-}
-
 function submitDelivery(){
   const name=document.getElementById('deliveryName').value.trim();
   const phone=document.getElementById('deliveryPhone').value.trim();
@@ -1516,17 +1573,8 @@ function submitDelivery(){
   }
 
   const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
-  let fee=0,deliveryText='';
-
-  if(delivery==='pickup'){
-    fee=0;
-    deliveryText='📍 PICK-UP (Free) - 924 London Lane, Knoppieslaagte';
-  }else if(delivery==='courier'){
-    fee=getCourierFee(postal,area);
-    deliveryText=`📦 COURIER DELIVERY (R${fee})`;
-  }
-
-  const finalTotal=subtotal+fee;
+  const deliveryCost = subtotal >= 850 ? 0 : deliveryFee;
+  const finalTotal = subtotal + deliveryCost;
 
   // Check minimum order
   if(finalTotal<80){
@@ -1536,8 +1584,20 @@ function submitDelivery(){
   }
 
   // Show loading state
-  warning.textContent='Processing payment...';
+  warning.textContent='Processing order...';
   warning.style.color='#0ea5a4';
+
+  // Prepare delivery text
+  let deliveryText = '';
+  if(delivery === 'pickup'){
+    deliveryText = '📍 PICK-UP (Free) - 924 London Lane, Knoppieslaagte';
+  } else {
+    if (subtotal >= 850) {
+      deliveryText = '🚚 DELIVERY (FREE)';
+    } else {
+      deliveryText = '🚚 DELIVERY (Price to be discussed via WhatsApp)';
+    }
+  }
 
   // Prepare data for backend
   const paymentData={
@@ -1550,7 +1610,8 @@ function submitDelivery(){
       postal:postal,
       area:area
     },
-    deliveryInfo:deliveryText
+    deliveryInfo: deliveryText,
+    // paymentMethod removed per request
   };
 
   // Send to PHP backend first to create order
