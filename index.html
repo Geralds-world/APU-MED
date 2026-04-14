@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APU | Emergency & First Aid Supplies</title>
 <script src="https://js.yoco.com/sdk/v1/yoco.js"></script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <style>
 * {margin:0;padding:0;box-sizing:border-box}
@@ -280,12 +280,15 @@ footer strong{color:#0ea5a4}
 /* SEARCH BAR */
 .search-container{
   display:flex;
-  gap:15px;
+  gap:12px;
   margin-bottom:40px;
-  max-width:500px
+  max-width:100%;
+  flex-wrap:wrap;
+  align-items:center
 }
 .search-input{
   flex:1;
+  min-width:200px;
   padding:12px 16px;
   border:2px solid #e2e8f0;
   border-radius:8px;
@@ -299,14 +302,15 @@ footer strong{color:#0ea5a4}
 }
 .search-input::placeholder{color:#94a3b8}
 .clear-search{
-  padding:12px 20px;
+  padding:12px 16px;
   background:#f1f5f9;
   border:2px solid #e2e8f0;
   border-radius:8px;
   cursor:pointer;
   font-weight:600;
   color:#475569;
-  transition:.3s
+  transition:.3s;
+  white-space:nowrap
 }
 .clear-search:hover{background:#e2e8f0}
 
@@ -395,6 +399,7 @@ header h2{font-size:1.5rem}
   <div class="search-container">
     <input type="text" id="searchInput" class="search-input" placeholder="Search products or categories...">
     <button class="clear-search" onclick="clearSearch()">Clear</button>
+    <button class="clear-search" style="background:#0ea5a4;color:#ffffff;margin-left:10px" onclick="downloadPriceList()">📥 Download Price List</button>
   </div>
 
   <!-- Category Filter Buttons -->
@@ -600,6 +605,7 @@ let pendingOrder = null;
 
 const productCategories = {
   kits: [
+    {name:"Key Ring First Aid Kit",price:40},
     {name:"Animal First Aid Kit",price:65},
     {name:"Vehicle First Aid Kit",price:180},
     {name:"6 Man Boat First Aid Kit",price:180},
@@ -609,6 +615,7 @@ const productCategories = {
     {name:"ParaGear Tactical Pack - Basic (20 items)",price:480},
     {name:"Emergency Roadside Kit - Small (33 items)",price:850},
     {name:"Chemical/Acid PVC Bag spill kit",price:860,options:["25L","45L","75L"],optionLabel:"Size",priceRange:{"25L":860,"45L":1672,"75L":2014},image:"spill-kit"},
+    {name:"Blood Spillage Kit",price:52,image:"Blood-Spillage-Kit"},
     {name:"Eye wash station + metal box + distilled water",price:394,options:["Distilled water","Sodium chloride"],optionLabel:"Water Type",image:"eye-station"}
   ],
   onthego: [
@@ -756,6 +763,7 @@ const imageMap = {
   "ParaGear Tactical Pack - Basic (20 items)": "images/para gear tac pac.PNG",
   "Household First Aid Kit": "images/Household kit.PNG",
   "Emergency Roadside Kit - Small (33 items)": "images/Roadside kit.PNG",
+  "Key Ring First Aid Kit": "images/Key-ring.png",
   "Travel On-The-Go Pack": "images/Travel On-The-Go Pack.PNG",
   "Stings On-The-Go Pack": "images/Stings on the go.PNG",
   "Eye Care On-The-Go Pack": "images/Eye care on the go.PNG",
@@ -830,6 +838,7 @@ const imageMap = {
   "Hypoallergenic Plasters 19x72mm (20pc)": "images/Smile-hypoallergenic.png",
   "Emergency eye wash bottle - 250ML with eye bath top": "images/Eye-wash.png",
   "Chemical/Acid PVC Bag spill kit": "images/Spill-kit.PNG",
+  "Blood Spillage Kit": "images/Blood-Spillage-Kit.png",
   "Dromex - Green Chemical Nitrile Gloves - L & XL": "images/Chemical-gloves.png",
   "Eye wash station + metal box + distilled water": "images/Eye-station.PNG",
   "Sodium chloride 0.9% 1L bottle": "images/Sodium-chloride.PNG",
@@ -1240,6 +1249,18 @@ const contentsMap = {
     description: "Standard vehicle first aid kit contents."
   },
 
+  "Key Ring First Aid Kit": {
+    items: [
+      {name: "Plaster Strips - Washproof", qty: 2},
+      {name: "Examination Gloves - (Pair)", qty: 1},
+      {name: "Safety Pins", qty: 2},
+      {name: "First Aid Dressing No. 2", qty: 1},
+      {name: "Alcohol Swab", qty: 1},
+      {name: "Keyring Pouch", qty: 1}
+    ],
+    description: "Compact key ring first aid kit contents."
+  },
+
   "6 Man Boat First Aid Kit": {
     items: [
       {name: "CPR Mouth Piece", qty: 1},
@@ -1484,7 +1505,18 @@ const contentsMap = {
       {name: "screws for wallmount", qty: 2},
     ],
     description: "This is the box only, without contents. Suitable for wall mounting or hand-held use. Please note that the box does not include any first aid items, it's just the container to hold your supplies."
-    }
+    },
+
+  "Blood Spillage Kit": {
+    items: [
+      {name: "Absorbent Paper Towels", qty: 30},
+      {name: "6g Disinfectant", qty: 2},
+      {name: "Nitrile Glove M", qty: 2},
+      {name: "Nitrile Glove L", qty: 2},
+      {name: "Disposable Biohazard Red Bags", qty: 2}
+    ],
+    description: "Blood spillage cleanup kit contents."
+  }
 };
 
 function showItemModal(categoryKey, idx){
@@ -1549,6 +1581,111 @@ function addToCartFromModal(){
   // On mobile, keep behavior: open cart so user sees item
   openCart();
   closeItemModal();
+}
+
+function downloadPriceList(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  let yPosition = 20;
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const margin = 15;
+  const lineHeight = 7;
+
+  // Header
+  doc.setFontSize(24);
+  doc.setTextColor(11, 44, 50);
+  doc.text('APU PRICE LIST', margin, yPosition);
+  yPosition += 10;
+  doc.setFontSize(10);
+  doc.setTextColor(100, 116, 139);
+  doc.text('Emergency & First Aid Supplies', margin, yPosition);
+  yPosition += 12;
+
+  // Category mapping for display
+  const categoryNames = {
+    'kits': '🎒 First Aid Kits',
+    'onthego': '🏃 On-The-Go Packs',
+    'refills': '📋 First Aid Refills',
+    'emergency': '🚑 Disposable & Emergency',
+    'tools': '🔧 Tools & Instruments',
+    'disinfectants': '🧼 Disinfectants',
+    'plasters': '🩹 Plasters'
+  };
+
+  // Iterate through categories
+  Object.keys(categoryNames).forEach(catKey => {
+    const products = productCategories[catKey];
+    if (!products) return;
+
+    // Check if new page needed
+    if (yPosition > pageHeight - 30) {
+      doc.addPage();
+      yPosition = 20;
+    }
+
+    // Category header
+    doc.setFontSize(13);
+    doc.setTextColor(14, 165, 164);
+    doc.setFont(undefined, 'bold');
+    doc.text(categoryNames[catKey], margin, yPosition);
+    yPosition += 8;
+    doc.setDrawColor(14, 165, 164);
+    doc.line(margin, yPosition - 2, pageWidth - margin, yPosition - 2);
+
+    // Products in category
+    doc.setFontSize(10);
+    doc.setTextColor(30, 41, 59);
+    doc.setFont(undefined, 'normal');
+    yPosition += 5;
+
+    products.forEach(prod => {
+      if (yPosition > pageHeight - 20) {
+        doc.addPage();
+        yPosition = 20;
+      }
+
+      // Product name
+      const priceText = prod.onRequest ? 'Price on Request' : (prod.priceRange ? `R${Math.min(...Object.values(prod.priceRange))}-R${Math.max(...Object.values(prod.priceRange))}` : `R${prod.price.toFixed(2)}`);
+      const cellWidth = pageWidth - (margin * 2);
+      const nameWidth = cellWidth - 40;
+
+      doc.setTextColor(30, 41, 59);
+      const splitName = doc.splitTextToSize(prod.name, nameWidth - 5);
+      doc.text(splitName, margin, yPosition);
+      doc.setTextColor(14, 165, 164);
+      doc.setFont(undefined, 'bold');
+      doc.text(priceText, pageWidth - margin - 35, yPosition);
+      doc.setFont(undefined, 'normal');
+      doc.setTextColor(30, 41, 59);
+
+      yPosition += splitName.length * lineHeight + 2;
+    });
+
+    yPosition += 5;
+  });
+
+  // Footer
+  doc.setFontSize(9);
+  doc.setTextColor(100, 116, 139);
+  const totalPages = doc.internal.pages.length - 1;
+  for (let i = 1; i <= totalPages; i++) {
+    doc.setPage(i);
+    doc.text(`Page ${i} of ${totalPages}`, pageWidth / 2, pageHeight - 10, { align: 'center' });
+    doc.text(`© 2026 APU - Emergency & First Aid Supplies | Phone: +27 72 335 6685`, pageWidth / 2, pageHeight - 5, { align: 'center', fontSize: 8 });
+  }
+
+  // Download - iOS compatible approach
+  const pdfBlob = doc.output('blob');
+  const url = URL.createObjectURL(pdfBlob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'APU_Price_List.pdf';
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }
 
 function isMnandiArea(postal,area){
