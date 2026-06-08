@@ -605,9 +605,11 @@ let pendingOrder = null;
 
 const productCategories = {
   kits: [
-    {name:"Key Ring First Aid Kit",price:40},
+    {name:"Key Ring First Aid Kit",price:40,options:["DARK RED","BLACK","ORANGE"],optionLabel:"Color"},
     {name:"Animal First Aid Kit",price:65},
+    {name:"Premium animal / anti-poisoning kit",price:140,image:"class-animal-kit"},
     {name:"Vehicle First Aid Kit",price:180},
+    {name:"Classic first aid kit",price:220,image:"classic-first-aid"},
     {name:"6 Man Boat First Aid Kit",price:180},
     {name:"Gun & Stab Wound First Aid Kit",price:200},
     {name:"Hikers First Aid Kit",price:325},
@@ -665,14 +667,15 @@ const productCategories = {
     {name:"Latex Gloves (20pc)",price:48,options:["S","M","L"],optionLabel:"Size"},
     {name:"Hi Care Medical Grade Nitrile Examination Gloves 100/box",price:110,options:["S","M","L"],optionLabel:"Size"},
     {name:"Healthease Nitrile Examination Gloves 100/box - Black",price:110,options:["S","M","L"],optionLabel:"Size"},
+    {name:"Diamond texture - anti puncture gloves",price:300,image:"gloves-textured"},
     {name:"5ml Syringe Luer Slip Box/100",price:135},
     {name:"10ml Syringe Luer Slip Box/100",price:190},
     {name:"10ml Syringe Luer Lock Box/100",price:200},
     // Pain & Cooling
-    {name:"All Stings Considered Sachet",price:8},
+    {name:"All Stings Considered Sachet",price:15},
     {name:"Instant Ice Pack",price:20},
     {name:"Cooling Patch",price:25},
-    {name:"All Stings Considered Box",price:30},
+    {name:"All Stings Considered Box",price:90},
     {name:"Burnshield Hydrogel 10ml",price:35},
     {name:"Deep Freeze Gel 35g",price:45},
     {name:"Deep Heat Rub 35g",price:65},
@@ -691,7 +694,8 @@ const productCategories = {
     {name:"Elastic TQ belt holder",price:65},
     {name:"Finger Splints 2pc",price:null,onRequest:true},
     {name:"Paragear Military Tourniquet",price:140},
-    {name:"Rescue Universal Scissors Plus Holster (6 in 1 Multitool)",price:850}
+    {name:"Rescue Universal Scissors Plus Holster (6 in 1 Multitool)",price:850},
+    {name:"Magnetic glove / tissue box holder",price:400,image:"magnetic-glove-holder"}
   ],
   plasters: [
     {name:"Plasterman - Non Woven Dressing 8x15cm",price:4.50},
@@ -741,6 +745,10 @@ const productCategories = {
   ],
   
   disinfectants: [
+    {name:"Silicone eye bath (single)",price:10},
+    {name:"Silicone eye bath (pack of 10)",price:80},
+    {name:"Eye wash ampoules 10ml sterile saline (single)",price:20},
+    {name:"Eye wash ampoules 10ml sterile saline (pack of 5)",price:85},
     {name:"Bioscrub 500ml Antiseptic skin cleanser",price:100},
     {name:"D-Bac 500ml hand disinfectant",price:95},
     {name:"Sodium chloride 0.9% 1L bottle",price:65},
@@ -837,12 +845,20 @@ const imageMap = {
   "Dressing Strips 10cm x 6cm (10pc)": "images/Smile-dressing.png",
   "Hypoallergenic Plasters 19x72mm (20pc)": "images/Smile-hypoallergenic.png",
   "Emergency eye wash bottle - 250ML with eye bath top": "images/Eye-wash.png",
+  "Silicone eye bath (single)": "images/silicone-eye-bath.png",
+  "Silicone eye bath (pack of 10)": "images/silicone-eye-bath.png",
+  "Eye wash ampoules 10ml sterile saline (single)": "images/eye-wash-ampoule.png",
+  "Eye wash ampoules 10ml sterile saline (pack of 5)": "images/eye-wash-ampoule.png",
+  "Premium animal / anti-poisoning kit": "images/class-animal-kit.png",
+  "Classic first aid kit": "images/classic-first-aid.png",
+  "Magnetic glove / tissue box holder": "images/magnetic-glove-holder.png",
   "Chemical/Acid PVC Bag spill kit": "images/Spill-kit.PNG",
   "Blood Spillage Kit": "images/Blood-Spillage-Kit.png",
   "Dromex - Green Chemical Nitrile Gloves - L & XL": "images/Chemical-gloves.png",
   "Eye wash station + metal box + distilled water": "images/Eye-station.PNG",
   "Sodium chloride 0.9% 1L bottle": "images/Sodium-chloride.PNG",
-  "Distilled water 1L bottle": "images/Distilled-water.PNG"
+  "Distilled water 1L bottle": "images/Distilled-water.PNG",
+  "Diamond texture - anti puncture gloves": "images/gloves-textured.png"
 };
 
 function getProductImage(productName){
@@ -1014,6 +1030,7 @@ function renderProducts(products, containerId, categoryKey){
       const maxPrice = Math.max(...prices);
       priceDisplay = `R${minPrice}-R${maxPrice}`;
     }
+   
     const imageUrl = getProductImage(p.name);
     let productClass = 'product';
     if(isOnTheGo) productClass += ' onthego-item';
