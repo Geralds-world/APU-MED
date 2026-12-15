@@ -10,7 +10,7 @@
 <style>
 * {margin:0;padding:0;box-sizing:border-box}
 body{
-  background:#f8fafc;
+  background:#f3f6f7;
   color:#1e293b;
   font-family:'Segoe UI',system-ui;
   line-height:1.6
@@ -21,22 +21,21 @@ header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:18px 50px;
-  background:#0b2c32d8;
+  height:96px;
+  padding:0 50px;
+  background:#0b2c32;
   position:sticky;
   top:0;
   z-index:100;
   border-bottom:4px solid #0ea5a4;
   box-shadow:0 4px 16px rgba(14,165,164,0.15)
 }
-header h2{
-  color: #ffffff;
-  font-size: 2rem;
-  letter-spacing: 2px;
-  font-weight: 700;
-text-shadow:
-  -2px 0 4px rgba(14,165,164,0.9),
-   2px 0 4px rgba(239,68,68,0.9);
+header .site-logo{
+  display:block;
+  width:128px;
+  height:128px;
+  object-fit:contain;
+  flex:0 0 auto
 }
 
 nav{display:flex;gap:30px;align-items:center}
@@ -108,14 +107,40 @@ nav a:hover{color:#0ea5a4}
 /* SECTIONS */
 section{padding:80px 50px;max-width:1400px;margin:auto}
 section h2{
-  font-size:3rem;
+  font-size:2.5rem;
   margin-bottom:50px;
-  color:#0ea5a4;
-  border-bottom:3px solid #2563eb;
+  color:#17333a;
+  border-bottom:2px solid #0ea5a4;
   padding-bottom:20px;
   letter-spacing:1px
 }
 section h3{font-size:1.8rem;margin-bottom:30px;color:#334155}
+.catalog-intro{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 18px;
+  margin:-24px 0 28px;
+  border:1px solid #cbdedd;
+  border-left:4px solid #0b7d7b;
+  border-radius:10px;
+  background:#eaf4f3
+}
+.catalog-intro-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border-radius:8px;
+  background:#0b7d7b;
+  color:#ffffff;
+  font-size:1.8rem;
+  font-weight:700;
+  line-height:1
+}
+.catalog-intro strong{color:#17333a}
+.catalog-intro p{margin:2px 0 0;color:#52646a;font-size:0.92rem}
 
 /* ABOUT */
 .about-content{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:50px}
@@ -143,56 +168,158 @@ section h3{font-size:1.8rem;margin-bottom:30px;color:#334155}
 .value-card p{color:#64748b;font-size:1rem;line-height:1.7}
 
 /* CATEGORIES */
-.category-section{margin-bottom:60px}
+.category-section{margin-bottom:48px}
 .category-header{
-  background:linear-gradient(90deg,#e0f2fe,#f0fdfa);
-  padding:20px 25px;
-  border-radius:12px;
+  background:#ffffff;
+  padding:18px 20px;
+  border-radius:10px;
   cursor:pointer;
-  border-left:5px solid #0ea5a4;
+  border:1px solid #dbe4ea;
+  border-left:4px solid #0ea5a4;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  transition:.3s
+  transition:.2s ease
 }
 .category-header:hover{
-  box-shadow:0 10px 25px rgba(14,165,164,0.2)
+  border-color:#9fbcbf;
+  box-shadow:0 8px 22px rgba(15,23,42,0.08)
 }
-.category-header h3{color:#0ea5a4;margin:0;font-size:1.5rem}
-.category-toggle{color:#2563eb;font-weight:700;font-size:1.3rem;transition:.3s}
+.category-header h3{color:#17333a;margin:0;font-size:1.25rem;letter-spacing:-0.01em}
+.category-toggle{color:#607780;font-weight:700;font-size:1rem;transition:.3s}
 .category-toggle.active{transform:rotate(180deg)}
 
 /* PRODUCTS */
 .products{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
-  gap:25px;
-  margin-top:30px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:1fr;
+  align-items:stretch;
+  gap:18px;
+  margin-top:18px;
   overflow:visible;
   transition:max-height .4s ease;
   max-height:none
 }
+.products .product-row{
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  min-height:450px;
+}
+.products .product-row>img{
+  width:100%;
+  height:190px;
+  flex:0 0 190px;
+  margin:0 0 10px;
+}
+.products .product-details{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:stretch;
+  height:auto;
+  min-width:0;
+}
+.products .product-details h4{min-height:42px}
+.products .product-details .btn{width:100%;margin-top:auto}
+.products .product-details .desc-btn{
+  position:static!important;
+  margin-top:6px;
+  padding:5px 8px!important;
+  font-size:0.68rem!important;
+}
+.products .product-details select{
+  max-width:100%;
+  padding:6px!important;
+  margin:6px 0!important;
+}
 .products.collapsed{max-height:0;margin-top:0;overflow:hidden}
 .product{
   background:#ffffff;
-  border-radius:14px;
-  padding:20px;
-  border:1px solid #e2e8f0;
-  box-shadow:0 10px 25px rgba(0,0,0,0.05);
-  transition:.3s
+  border-radius:10px;
+  padding:10px;
+  border:1px solid #dde5e9;
+  box-shadow:0 4px 14px rgba(15,23,42,0.05);
+  transition:.2s ease;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-width:0
 }
 .product:hover{
-  transform:translateY(-8px);
-  box-shadow:0 20px 45px rgba(37,99,235,0.25);
-  border-color:#0ea5a4
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(15,23,42,0.11);
+  border-color:#9bb7ba
 }
-.product img{width:100%;height:220px;object-fit:cover;border-radius:8px;margin-bottom:12px}
-.product.onthego-item img{height:320px}
-.product.emergency-item img{height:280px}
-.product.bandage-item img{height:280px}
-.product.refill-item img{height:160px}
-.product h4{color:#1e293b;margin:12px 0 8px;font-size:1.05rem;font-weight:600}
-.product strong{color:#0ea5a4;font-size:1.3rem;display:block;margin-bottom:15px}
+.product img{
+  width:100%;
+  height:190px;
+  object-fit:contain;
+  border-radius:7px;
+  margin-bottom:12px;
+  background:#f7f9f9
+}
+.product h4{
+  color:#1e293b;
+  margin:2px 0 8px;
+  font-size:0.98rem;
+  line-height:1.35;
+  min-height:40px;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden
+}
+.product-specs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  min-height:22px;
+  margin:0 0 6px
+}
+.product-spec{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 8px;
+  border:1px solid #d5e5e5;
+  border-radius:999px;
+  background:#eff7f6;
+  color:#245b5c;
+  font-size:0.76rem;
+  font-weight:700;
+  line-height:1.2
+}
+.product-description{
+  color:#52646a;
+  font-size:0.86rem;
+  line-height:1.5;
+  min-height:3.75em;
+  margin:0 0 8px;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden
+}
+.product strong{color:#0b7d7b;font-size:1.18rem;display:block;margin-bottom:10px}
+.product .btn{
+  margin-top:auto;
+  min-height:36px;
+  padding:8px 10px;
+  font-size:0.8rem
+}
+.product select{
+  margin-bottom:10px
+}
+.empty-category{
+  grid-column:1/-1;
+  background:#f7f9f9;
+  border:1px dashed #becbd0;
+  border-radius:10px;
+  padding:30px;
+  text-align:center;
+  color:#607780
+}
 
 /* BUTTON */
 .btn{
@@ -200,7 +327,7 @@ section h3{font-size:1.8rem;margin-bottom:30px;color:#334155}
   padding:12px;
   border:none;
   border-radius:8px;
-  background:linear-gradient(90deg,#0ea5a4,#2563eb);
+  background:#0b7d7b;
   font-weight:700;
   cursor:pointer;
   color:#ffffff;
@@ -209,7 +336,7 @@ section h3{font-size:1.8rem;margin-bottom:30px;color:#334155}
   text-transform:uppercase;
   letter-spacing:0.5px
 }
-.btn:hover{opacity:0.95;transform:scale(1.02)}
+.btn:hover{background:#096b69;opacity:1;transform:translateY(-1px)}
 
 /* CART */
 .cart{
@@ -301,6 +428,34 @@ footer strong{color:#0ea5a4}
   box-shadow:0 0 0 3px rgba(14,165,164,0.1)
 }
 .search-input::placeholder{color:#94a3b8}
+.category-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:28px;
+  align-items:center
+}
+.category-btn{
+  min-height:38px;
+  padding:8px 14px;
+  background:#f1f5f6;
+  color:#455a61;
+  border:1px solid #d7e1e4;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.2s ease;
+  font-size:0.88rem
+}
+.category-btn:hover{
+  border-color:#8daaae;
+  background:#eaf1f1
+}
+.category-btn.active-cat{
+  background:#17333a;
+  border-color:#17333a;
+  color:#ffffff
+}
 .clear-search{
   padding:12px 16px;
   background:#f1f5f9;
@@ -328,9 +483,18 @@ section{padding:60px 30px}
 .about-content{grid-template-columns:1fr}
 nav{gap:15px}
 section{padding:50px 20px}
-.products{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px}
-header{padding:15px 20px}
-header h2{font-size:1.5rem}
+.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+.products{gap:15px}
+header{height:84px;padding:0 20px}
+header .site-logo{width:96px;height:96px}
+}
+@media(max-width:560px){
+.products{grid-template-columns:1fr}
+.catalog-intro{margin-top:-18px;padding:14px}
+header{height:72px;padding:0 14px}
+header .site-logo{width:72px;height:72px}
+nav{gap:10px}
+nav a{font-size:0.9rem}
 }
 </style>
 </head>
@@ -338,12 +502,12 @@ header h2{font-size:1.5rem}
 <body>
 
 <header>
-  <h2>APU</h2>
+  <img class="site-logo" src="images/APU-%20logo-new.png" alt="APU logo">
   <nav>
     <a href="#hero">Home</a>
     <a href="#about">About Us</a>
     <a href="#products">Products</a>
-    <a href="#" onclick="toggleCart()">Cart 🛒</a>
+    <a href="#" onclick="toggleCart()">Cart</a>
   </nav>
 </header>
 
@@ -374,19 +538,19 @@ header h2{font-size:1.5rem}
     </div>
     <div class="values">
       <div class="value-card">
-        <h4>🏥 Quality First</h4>
+        <h4>Quality First</h4>
         <p>Every product is certified and tested to meet international medical standards.</p>
       </div>
       <div class="value-card">
-        <h4>⚡ Always Ready</h4>
+        <h4>Always Ready</h4>
         <p>Fast delivery and responsive support when you need us most.</p>
       </div>
       <div class="value-card">
-        <h4>👥 Community Care</h4>
+        <h4>Community Care</h4>
         <p>Supporting local communities with affordable, accessible emergency solutions.</p>
       </div>
       <div class="value-card">
-        <h4>📚 Education</h4>
+        <h4>Education</h4>
         <p>Partnering with first aid trainers to ensure you know how to use your supplies.</p>
       </div>
     </div>
@@ -395,32 +559,43 @@ header h2{font-size:1.5rem}
 
 <section id="products">
   <h2>First Aid & Emergency Supplies</h2>
+  <div class="catalog-intro">
+    <span class="catalog-intro-icon" aria-hidden="true">+</span>
+    <div>
+      <strong>Prepared for everyday care and emergency response</strong>
+      <p>Explore first-aid kits, medical essentials, and emergency supplies for home, work, and travel.</p>
+    </div>
+  </div>
   
   <div class="search-container">
     <input type="text" id="searchInput" class="search-input" placeholder="Search products or categories...">
     <button class="clear-search" onclick="clearSearch()">Clear</button>
-    <button class="clear-search" style="background:#0ea5a4;color:#ffffff;margin-left:10px" onclick="downloadPriceList()">📥 Download Price List</button>
+    <button class="clear-search" style="background:#0ea5a4;color:#ffffff;margin-left:10px" onclick="downloadPriceList()">Download Price List</button>
   </div>
 
   <!-- Category Filter Buttons -->
-  <div id="categoryButtons" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;align-items:center">
-    <span style="color:#334155;font-weight:600;margin-right:5px">Filter by:</span>
-    <button onclick="filterByCategory('all')" class="category-btn active-cat" style="padding:8px 16px;background:#0ea5a4;color:#ffffff;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">All</button>
-    <button onclick="filterByCategory('kits')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🎒 First Aid Kits</button>
-    <button onclick="filterByCategory('onthego')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🏃 On-The-Go</button>
-    <button onclick="filterByCategory('refills')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">📋 Refills</button>
-    <button onclick="filterByCategory('emergency')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🚑 Disposable & Emergency</button>
-    <button onclick="filterByCategory('tools')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🔧 Tools</button>
-    
-    <button onclick="filterByCategory('disinfectants')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🧼 Disinfectants</button>
-    <button onclick="filterByCategory('plasters')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🩹 Plasters</button>
-    <button onclick="filterByCategory('tattoo')" class="category-btn" style="padding:8px 16px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:.3s;font-size:0.95rem">🎨 Tattoo Supplies</button>
+  <div id="categoryButtons" class="category-filters">
+    <span style="color:#334155;font-weight:700;margin-right:3px">Filter:</span>
+    <button onclick="filterByCategory('all')" class="category-btn active-cat">All</button>
+    <button onclick="filterByCategory('kits')" class="category-btn">First Aid Kits</button>
+    <button onclick="filterByCategory('onthego')" class="category-btn">On-The-Go</button>
+    <button onclick="filterByCategory('refills')" class="category-btn">Refills</button>
+    <button onclick="filterByCategory('emergency')" class="category-btn">Disposable & Emergency</button>
+    <button onclick="filterByCategory('tools')" class="category-btn">Tools</button>
+    <button onclick="filterByCategory('disinfectants')" class="category-btn">Disinfectants</button>
+    <button onclick="filterByCategory('plasters')" class="category-btn">Plasters</button>
+    <button onclick="filterByCategory('tactical')" class="category-btn">Tactical Supplies</button>
+    <button onclick="filterByCategory('lighting')" class="category-btn">Lighting</button>
+  </div>
+
+  <div class="category-section" id="allProductsSection">
+    <div class="products" id="allProductsList"></div>
   </div>
 
   <!-- KITS SECTION -->
   <div class="category-section">
     <div class="category-header" onclick="toggleCategory(this)">
-      <h3>🎒 First Aid Kits</h3>
+      <h3>First Aid Kits</h3>
       <span class="category-toggle">▼</span>
     </div>
     <div class="products kits-products" id="kitsList"></div>
@@ -429,7 +604,7 @@ header h2{font-size:1.5rem}
   <!-- ON-THE-GO SECTION -->
   <div class="category-section">
     <div class="category-header" onclick="toggleCategory(this)">
-      <h3>🏃 On-The-Go Packs</h3>
+      <h3>On-The-Go Packs</h3>
       <span class="category-toggle">▼</span>
     </div>
     <div class="products onthego-products" id="onTheGoList"></div>
@@ -438,7 +613,7 @@ header h2{font-size:1.5rem}
   <!-- REFILLS SECTION -->
   <div class="category-section">
     <div class="category-header" onclick="toggleCategory(this)">
-      <h3>📋 First Aid Refills</h3>
+      <h3>First Aid Refills</h3>
       <span class="category-toggle">▼</span>
     </div>
     <div class="products refills-products" id="refillsList"></div>
@@ -447,7 +622,7 @@ header h2{font-size:1.5rem}
   <!-- DISPOSABLE & EMERGENCY SECTION -->
   <div class="category-section">
     <div class="category-header" onclick="toggleCategory(this)">
-      <h3>🚑 Disposable & Emergency</h3>
+      <h3>Disposable & Emergency</h3>
       <span class="category-toggle">▼</span>
     </div>
     <div class="products emergency-products" id="emergencyList"></div>
@@ -456,7 +631,7 @@ header h2{font-size:1.5rem}
   <!-- TOOLS SECTION -->
   <div class="category-section">
     <div class="category-header" onclick="toggleCategory(this)">
-      <h3>🔧 Tools & Instruments</h3>
+      <h3>Tools & Instruments</h3>
       <span class="category-toggle">▼</span>
     </div>
     <div class="products tools-products" id="toolsList"></div>
@@ -465,7 +640,7 @@ header h2{font-size:1.5rem}
   <!-- DISINFECTANTS SECTION -->
   <div class="category-section">
     <div class="category-header" onclick="toggleCategory(this)">
-      <h3>🧼 Disinfectants</h3>
+      <h3>Disinfectants</h3>
       <span class="category-toggle">▼</span>
     </div>
     <div class="products disinfectants-products" id="disinfectantsList"></div>
@@ -474,19 +649,28 @@ header h2{font-size:1.5rem}
   <!-- PLASTERS SECTION -->
   <div class="category-section">
     <div class="category-header" onclick="toggleCategory(this)">
-      <h3>🩹 Plasters</h3>
+      <h3>Plasters</h3>
       <span class="category-toggle">▼</span>
     </div>
     <div class="products plasters-products" id="plastersList"></div>
   </div>
 
-  <!-- TATTOO SUPPLIES SECTION - Hidden by default -->
-  <div class="category-section" id="tattooSection" style="display:none">
+  <!-- TACTICAL SUPPLIES SECTION -->
+  <div class="category-section" id="tacticalSection">
     <div class="category-header" onclick="toggleCategory(this)">
-      <h3>🎨 Tattoo Studio Supplies</h3>
+      <h3>Tactical Supplies</h3>
       <span class="category-toggle">▼</span>
     </div>
-    <div class="products tattoo-products" id="tattooList"></div>
+    <div class="products tactical-products" id="tacticalList"></div>
+  </div>
+
+  <!-- LIGHTING SECTION -->
+  <div class="category-section" id="lightingSection">
+    <div class="category-header" onclick="toggleCategory(this)">
+      <h3>Lighting</h3>
+      <span class="category-toggle">▼</span>
+    </div>
+    <div class="products lighting-products" id="lightingList"></div>
   </div>
 </section>
 
@@ -501,7 +685,7 @@ header h2{font-size:1.5rem}
   <div id="cartItems"></div>
   <div id="cartSummary">
     <p>Subtotal: <strong style="color:#14b8a6">R<span id="subtotal">0</span></strong></p>
-    <p id="deliveryLine" style="display:none">Delivery: <strong style="color:#14b8a6">FREE</strong></p>
+    <p id="deliveryLine">Delivery: <strong style="color:#14b8a6"><span id="deliveryAmount">Select at checkout</span></strong></p>
     <p>Total: <strong style="color:#14b8a6">R<span id="total">0</span></strong></p>
   </div>
   <p class="warning" id="warning"></p>
@@ -529,34 +713,44 @@ header h2{font-size:1.5rem}
       <input type="tel" id="deliveryPhone" placeholder="Your phone number" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:.3s" onfocus="this.style.borderColor='#0ea5a4'" onblur="this.style.borderColor='#e2e8f0'">
     </div>
 
-    <div style="margin-bottom:18px">
-      <label style="display:block;margin-bottom:8px;color:#334155;font-weight:600">Street Address *</label>
-      <input type="text" id="deliveryAddress" placeholder="Street address" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:.3s" onfocus="this.style.borderColor='#0ea5a4'" onblur="this.style.borderColor='#e2e8f0'">
+    <div id="doorAddressFields" style="display:none">
+      <div style="margin-bottom:18px">
+        <label style="display:block;margin-bottom:8px;color:#334155;font-weight:600">Street Address *</label>
+        <input type="text" id="deliveryAddress" placeholder="Street address" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:.3s" onfocus="this.style.borderColor='#0ea5a4'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
+
+      <div style="margin-bottom:18px">
+        <label style="display:block;margin-bottom:8px;color:#334155;font-weight:600">Postal Code *</label>
+        <input type="text" id="deliveryPostal" placeholder="e.g., 0157" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:.3s" onfocus="this.style.borderColor='#0ea5a4'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
+
+      <div style="margin-bottom:25px">
+        <label style="display:block;margin-bottom:8px;color:#334155;font-weight:600">Area / Suburb</label>
+        <input type="text" id="deliveryArea" placeholder="e.g., Knoppieslaagte" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:.3s" onfocus="this.style.borderColor='#0ea5a4'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
     </div>
 
-    <div style="margin-bottom:18px">
-      <label style="display:block;margin-bottom:8px;color:#334155;font-weight:600">Postal Code *</label>
-      <input type="text" id="deliveryPostal" placeholder="e.g., 0157" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:.3s" onfocus="this.style.borderColor='#0ea5a4'" onblur="this.style.borderColor='#e2e8f0'">
+    <div id="pudoLockerField" style="display:none;margin-bottom:25px">
+      <label for="pudoLocker" style="display:block;margin-bottom:8px;color:#334155;font-weight:600">Closest Courier Guy PUDO Locker *</label>
+      <input type="text" id="pudoLocker" placeholder="Enter the locker name and area" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:.3s" onfocus="this.style.borderColor='#0ea5a4'" onblur="this.style.borderColor='#e2e8f0'">
     </div>
-
-    <div style="margin-bottom:25px">
-      <label style="display:block;margin-bottom:8px;color:#334155;font-weight:600">Area / Suburb</label>
-      <input type="text" id="deliveryArea" placeholder="e.g., Knoppieslaagte" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:.3s" onfocus="this.style.borderColor='#0ea5a4'" onblur="this.style.borderColor='#e2e8f0'">
-    </div>
-
-    <!-- Payment method options removed as requested -->
 
     <label style="display:block;margin-bottom:15px;color:#334155;font-weight:600">Delivery Method *</label>
-    <div style="display:grid;gap:12px;margin-bottom:25px">
+    <div style="display:grid;gap:12px;margin-bottom:15px">
       <label style="display:flex;align-items:center;padding:12px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:.3s" onmouseover="this.style.borderColor='#0ea5a4'" onmouseout="this.style.borderColor='#e2e8f0'">
-        <input type="radio" name="delivery" value="pickup" style="margin-right:12px;cursor:pointer">
-        <span><strong>📍 Pick-up (FREE)</strong><br><span style="font-size:0.9rem;color:#64748b">Mnandi area - will be shared via WhatsApp</span></span>
+        <input type="radio" name="delivery" value="pickup" onchange="updateDeliverySelection()" style="margin-right:12px;cursor:pointer">
+        <span><strong>Pick-up (FREE)</strong><br><span style="font-size:0.9rem;color:#64748b">Mnandi area - details will be shared via WhatsApp</span></span>
       </label>
       <label style="display:flex;align-items:center;padding:12px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:.3s" onmouseover="this.style.borderColor='#0ea5a4'" onmouseout="this.style.borderColor='#e2e8f0'">
-        <input type="radio" name="delivery" value="delivery" style="margin-right:12px;cursor:pointer">
-        <span><strong>🚚 Delivery</strong><br><span style="font-size:0.9rem;color:#64748b">Price will be discussed via WhatsApp</span></span>
+        <input type="radio" name="delivery" value="pudo" onchange="updateDeliverySelection()" style="margin-right:12px;cursor:pointer">
+        <span><strong>Courier Guy PUDO Locker</strong><br><span style="font-size:0.9rem;color:#64748b">R150 delivery; free on orders over R4,000</span></span>
+      </label>
+      <label style="display:flex;align-items:center;padding:12px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:.3s" onmouseover="this.style.borderColor='#0ea5a4'" onmouseout="this.style.borderColor='#e2e8f0'">
+        <input type="radio" name="delivery" value="door" onchange="updateDeliverySelection()" style="margin-right:12px;cursor:pointer">
+        <span><strong>Door Delivery</strong><br><span style="font-size:0.9rem;color:#64748b">R200 delivery; free on orders over R4,000</span></span>
       </label>
     </div>
+    <p id="deliveryEstimate" style="margin:0 0 20px;color:#0b7d7b;font-weight:600">Choose a delivery method to see the fee.</p>
 
     <p id="deliveryWarning" style="color:#dc2626;margin-bottom:15px;font-weight:600;text-align:center"></p>
 
@@ -589,7 +783,9 @@ header h2{font-size:1.5rem}
 <script>
 const SELLER_WHATSAPP = "27723356685";
 const MIN_ORDER = 80;
-const deliveryFee = 100; // Configurable delivery fee
+const FREE_DELIVERY_THRESHOLD = 4000;
+const PUDO_DELIVERY_FEE = 150;
+const DOOR_DELIVERY_FEE = 200;
 const YOCO_BASE_LINK = "https://pay.yoco.com/apocalypse-unit";
 
 /* -------------------- ORDER REFERENCE -------------------- */
@@ -607,6 +803,16 @@ const productCategories = {
   kits: [
     {name:"Key Ring First Aid Kit",price:40,options:["DARK RED","BLACK","ORANGE"],optionLabel:"Color"},
     {name:"Animal First Aid Kit",price:65},
+    {
+      name:"Burn Care Pack",
+      price:110,
+      description:"A ready-to-use pack with essentials to help care for burns and scrapes, including Burnshield, a trusted brand."
+    },
+    {
+      name:"Regulation 3 First Aid Kit with Bag",
+      price:460,
+      description:"Regulation 3 first aid kit supplied with a carry bag."
+    },
     {name:"Premium animal / anti-poisoning kit",price:140,image:"class-animal-kit"},
     {name:"Vehicle First Aid Kit",price:180},
     {name:"Classic first aid kit",price:220,image:"classic-first-aid"},
@@ -615,7 +821,6 @@ const productCategories = {
     {name:"Hikers First Aid Kit",price:325},
     {name:"Household First Aid Kit",price:450},
     {name:"ParaGear Tactical Pack - Basic (20 items)",price:480},
-    {name:"Emergency Roadside Kit - Small (33 items)",price:850},
     {name:"Chemical/Acid PVC Bag spill kit",price:860,options:["25L","45L","75L"],optionLabel:"Size",priceRange:{"25L":860,"45L":1672,"75L":2014},image:"spill-kit"},
     {name:"Blood Spillage Kit",price:52,image:"Blood-Spillage-Kit"},
     {name:"Eye wash station + metal box + distilled water",price:394,options:["Distilled water","Sodium chloride"],optionLabel:"Water Type",image:"eye-station"}
@@ -630,8 +835,8 @@ const productCategories = {
   refills: [
     {name:"6 Man Boat Refill",price:80},
     {name:"Regulation 3 First Aid Refills",price:260},
-    {name:"Regulation 7 First Aid Refills",price:null,onRequest:true},
-    {name:"First Aid Box (wall mount or hand-held)",price:350}
+    {name:"BLS Basic Jump Bag Refill",price:1580},
+    {name:"Regulation 7 First Aid Refills",price:null,onRequest:true}
   ],
   emergency: [
     // Trauma & Emergency items
@@ -640,6 +845,14 @@ const productCategories = {
     {name:"50mm Bandage",price:3.5},
     {name:"75mm Bandage",price:4},
     {name:"100mm Bandage",price:5},
+    {
+      name:"12 Pack Conforming Bandages",
+      price:32,
+      options:["75mm","100mm"],
+      optionLabel:"Size",
+      priceRange:{"75mm":32,"100mm":42.5},
+      description:"A pack of 12 conforming bandages. Choose 75mm for R32 or 100mm for R42.50 per pack."
+    },
     {name:"Sterile Gauze 75x75mm (5pc)",price:5},
     {name:"Cotton Wool Balls (5pc)",price:6.5},
     {name:"Gauze Pads 50x50mm (20pc)",price:15},
@@ -649,7 +862,6 @@ const productCategories = {
     {name:"Triangular Bandage",price:20},
     {name:"Adhesive Bandage",price:28},
     {name:"Gauze Pads 50x50mm (100pc)",price:30},
-    {name:"Kaolin Hemostatic Gauze",price:60},
     {name:"16G Hypodermic Needles 100s box",price:70},
     {name:"18G Healthease Sterile Needles 100s box",price:45},
     {name:"Sterile Eye Pad Shield",price:15},
@@ -667,15 +879,41 @@ const productCategories = {
     {name:"Latex Gloves (20pc)",price:48,options:["S","M","L"],optionLabel:"Size"},
     {name:"Hi Care Medical Grade Nitrile Examination Gloves 100/box",price:110,options:["S","M","L"],optionLabel:"Size"},
     {name:"Healthease Nitrile Examination Gloves 100/box - Black",price:110,options:["S","M","L"],optionLabel:"Size"},
+    {
+      name:"Premium Gloves",
+      price:150,
+      options:[
+        "Black - S (Box of 100)","Black - M (Box of 100)","Black - L (Box of 100)","Black - XL (Box of 100)",
+        "Blue - S (Box of 100)","Blue - M (Box of 100)","Blue - L (Box of 100)","Blue - XL (Box of 100)",
+        "Black - S (Case of 10 boxes)","Black - M (Case of 10 boxes)","Black - L (Case of 10 boxes)","Black - XL (Case of 10 boxes)",
+        "Blue - S (Case of 10 boxes)","Blue - M (Case of 10 boxes)","Blue - L (Case of 10 boxes)","Blue - XL (Case of 10 boxes)"
+      ],
+      optionLabel:"Colour, size & pack",
+      priceRange:{
+        "Black - S (Box of 100)":150,"Black - M (Box of 100)":150,"Black - L (Box of 100)":150,"Black - XL (Box of 100)":150,
+        "Blue - S (Box of 100)":150,"Blue - M (Box of 100)":150,"Blue - L (Box of 100)":150,"Blue - XL (Box of 100)":150,
+        "Black - S (Case of 10 boxes)":1300,"Black - M (Case of 10 boxes)":1300,"Black - L (Case of 10 boxes)":1300,"Black - XL (Case of 10 boxes)":1300,
+        "Blue - S (Case of 10 boxes)":1300,"Blue - M (Case of 10 boxes)":1300,"Blue - L (Case of 10 boxes)":1300,"Blue - XL (Case of 10 boxes)":1300
+      },
+      description:"Premium gloves in black or blue, available in sizes S to XL. Choose a box of 100 or a case of 10 boxes."
+    },
     {name:"Diamond texture - anti puncture gloves",price:300,image:"gloves-textured"},
     {name:"5ml Syringe Luer Slip Box/100",price:135},
     {name:"10ml Syringe Luer Slip Box/100",price:190},
     {name:"10ml Syringe Luer Lock Box/100",price:200},
     // Pain & Cooling
-    {name:"All Stings Considered Sachet",price:15},
     {name:"Instant Ice Pack",price:20},
     {name:"Cooling Patch",price:25},
-    {name:"All Stings Considered Box",price:90},
+    {
+      name:"Burnshield Hydrogel Sachet 3.5ml",
+      price:6,
+      description:"A single 3.5ml Burnshield hydrogel sachet for burn-care supplies."
+    },
+    {
+      name:"Burnshield Dressing 100x100mm",
+      price:35,
+      description:"A 100x100mm Burnshield dressing for first-aid burn care."
+    },
     {name:"Burnshield Hydrogel 10ml",price:35},
     {name:"Deep Freeze Gel 35g",price:45},
     {name:"Deep Heat Rub 35g",price:65},
@@ -702,38 +940,10 @@ const productCategories = {
     {name:"Extra long Boo Boo Plaster - 12cm (singles)",price:8},
     {name:"Breathable Dressing Pads (5pc) Approx 6x7cm",price:10},
     {name:"50pc AirStrip Plaster",price:25},
-    {name:"Assorted Plasters Box 20pc (5 Different Sizes)",price:25},
     {name:"Neon Plasters Box 40pc",price:25},
     {name:"Non Woven Plaster 5cm x 5m",price:30},
     {name:"Dressing Strips 10cm x 6cm (10pc)",price:35},
     {name:"Hypoallergenic Plasters 19x72mm (20pc)",price:35}
-  ],
-  tattoo: [
-    {name:"Alcohol Swabs 10/packet",price:3.50},
-    {name:"Gloves Single Pair Latex Powdered",price:4},
-    {name:"Plasterman - Non Woven Dressing 8x15cm",price:4.50},
-    {name:"Gloves Single Pair Latex Powder Free",price:5},
-    {name:"Sterile Gauze 75x75mm (5pc)",price:5},
-    {name:"Cotton Wool Balls (5pc)",price:6.50},
-    {name:"Gauze Pads 50x50mm (20pc)",price:15},
-    {name:"Tweezers Stainless Steel",price:12},
-    {name:"Elastic Adhesive Bandage 2,5cm X 4,5m",price:12,options:["BLACK","DARK ORANGE","WHITE","KHAKI","DARK PINK","PINK","YELLOW","GREEN","PURPLE","DARK BLUE","RED","TURQUOISE","BLUE","BROWN","DARK PURPLE","ORANGE"],optionLabel:"Color"},
-    {name:"Cotton Earbuds (100pc)",price:15},
-    {name:"Gloves pvc plastic 100pc",price:10},
-    {name:"Adhesive Bandage",price:28},
-    {name:"Non Woven Plaster 5cm x 5m",price:30},
-    {name:"First Aid Scissors 19cm",price:40},
-    {name:"Nitrile gloves - pack of 5 pairs",price:25,options:["M","L"],optionLabel:"Size"},
-    {name:"Elastic Adhesive Bandage 5cm x 4.5m",price:20,options:["BLACK","WHITE","KHAKI","DARK PINK","PINK","YELLOW","GREEN","NEON GREEN","PURPLE","RED","BLUE","ORANGE"],optionLabel:"Color"},
-    {name:"Bro Wipes - 6 XL Wipes",price:18},
-    {name:"Gauze Pads 50x50mm (100pc)",price:30},
-    {name:"Latex Gloves (20pc)",price:48,options:["S","M","L"],optionLabel:"Size"},
-    {name:"Hi Care Medical Grade Nitrile Examination Gloves 100/box",price:110,options:["S","M","L"],optionLabel:"Size"},
-    {name:"Healthease Nitrile Examination Gloves 100/box - Black",price:110,options:["S","M","L"],optionLabel:"Size"},
-    {name:"16G Hypodermic Needles 100s box",price:70},
-    {name:"18G Healthease Sterile Needles 100s box",price:45},
-    {name:"Bioscrub 500ml Antiseptic skin cleanser",price:100},
-    {name:"D-Bac 500ml hand disinfectant",price:95}
   ],
   pestcontrol: [
     {name:"Emergency eye wash bottle - 250ML with eye bath top",price:28,image:"eye-wash"},
@@ -746,18 +956,97 @@ const productCategories = {
   
   disinfectants: [
     {name:"Silicone eye bath (single)",price:10},
-    {name:"Silicone eye bath (pack of 10)",price:80},
     {name:"Eye wash ampoules 10ml sterile saline (single)",price:20},
-    {name:"Eye wash ampoules 10ml sterile saline (pack of 5)",price:85},
     {name:"Bioscrub 500ml Antiseptic skin cleanser",price:100},
     {name:"D-Bac 500ml hand disinfectant",price:95},
     {name:"Sodium chloride 0.9% 1L bottle",price:65},
     {name:"Distilled water 1L bottle",price:68}
+  ],
+  tactical: [
+    {
+      name:"Tactical Bag",
+      price:500,
+      options:["Black","Green","Khaki"],
+      optionLabel:"Color",
+      description:"45L waterproof bag with ample storage for medical gear, tools, or everyday essentials."
+    },
+    {
+      name:"Tactical First Aid Pouch (Empty)",
+      price:200,
+      description:"An empty tactical first-aid pouch with hook-and-loop backing for quick pull-off access."
+    },
+    {
+      name:"Mini Knife",
+      price:65,
+      description:"Compact folding knife designed for everyday use and a range of situations."
+    },
+    {
+      name:"EMS Knife",
+      price:400,
+      description:"Durable EMS rescue knife for demanding everyday use, featuring a seat belt cutter, window breaker, and versatile blade."
+    },
+    {
+      name:"IFAK Tactical First Aid Kit",
+      price:850,
+      description:"A versatile tactical first aid kit with a carry bag and hook-and-loop backing for quick removal when needed."
+    }
+  ],
+  lighting: [
+    {
+      name:"NewGen Standing Light",
+      price:1400,
+      image:"newgenstandinglight.png",
+      lumens:4000,
+      runtime:"3–30 hours",
+      description:"Fully waterproof standing light for scene work or extra lighting. USB-C rechargeable with three height settings, extending up to 2.2 m."
+    },
+    {
+      name:"Hilight 300 Lumens Headlamp",
+      price:350,
+      image:"hilight300.png",
+      lumens:300,
+      runtime:"2–8 hours",
+      description:"Fully waterproof headlamp with USB-C charging. Runtime varies with brightness setting."
+    },
+    {
+      name:"Nebo 550 Lumens Headlamp",
+      price:1200,
+      image:"nedo-headlamp550.png",
+      lumens:550,
+      runtime:"2–3 hours",
+      options:["Red","Grey","Blue"],
+      optionLabel:"Color",
+      description:"Fully waterproof headlamp with USB-C charging. Runtime varies with brightness setting."
+    },
+    {
+      name:"Apollo 700",
+      price:680,
+      image:"apollo700.png",
+      lumens:700,
+      runtime:"Approx. 10 hours",
+      description:"USB-C rechargeable flashlight with runtime varying by brightness setting. Includes a carry pouch."
+    },
+    {
+      name:"Apollo 1200",
+      price:950,
+      image:"apollo1200.png",
+      lumens:1200,
+      runtime:"Approx. 10 hours",
+      description:"USB-C rechargeable flashlight with runtime varying by brightness setting. Includes a carry pouch."
+    },
+    {
+      name:"Apollo 2000",
+      price:1400,
+      image:"apollo2000.png",
+      lumens:2000,
+      runtime:"Approx. 10 hours",
+      description:"USB-C rechargeable flashlight with runtime varying by brightness setting. Includes a carry pouch."
+    }
   ]
 };
 
 let cart=[];
-let allCategories = ['kits', 'onthego', 'refills', 'emergency', 'tools', 'disinfectants', 'plasters', 'tattoo'];
+let allCategories = ['kits', 'onthego', 'refills', 'emergency', 'tools', 'disinfectants', 'plasters', 'tactical', 'lighting'];
 let activeCategory = 'all';
 
 // Image mapping
@@ -770,7 +1059,6 @@ const imageMap = {
   "6 Man Boat Refill": "images/6 man boat kit.PNG",
   "ParaGear Tactical Pack - Basic (20 items)": "images/para gear tac pac.PNG",
   "Household First Aid Kit": "images/Household kit.PNG",
-  "Emergency Roadside Kit - Small (33 items)": "images/Roadside kit.PNG",
   "Key Ring First Aid Kit": "images/Key-ring.png",
   "Travel On-The-Go Pack": "images/Travel On-The-Go Pack.PNG",
   "Stings On-The-Go Pack": "images/Stings on the go.PNG",
@@ -778,25 +1066,25 @@ const imageMap = {
   "CPR On-The-Go Pack": "images/CPR on the go.PNG",
   "Regulation 3 First Aid Refills": "images/Regulation 3 refill.PNG",
   "Regulation 7 First Aid Refills": "images/Regulation 7 refill.PNG",
+  "BLS Basic Jump Bag Refill": "images/jump-bagrefill.png",
   "CPR Face Shield / Mask": "images/CPR face sheild.PNG",
   "Plastic Splint (Interlocking)": "images/Splints interlocking.PNG",
   "Elastic Tourniquet": "images/Tournet elastic.PNG",
   "Burnshield Hydrogel 10ml": "images/burn 10ml hydrogel.PNG",
+  "Burnshield Hydrogel Sachet 3.5ml": "images/burnsheild-3.5.png",
+  "Burnshield Dressing 100x100mm": "images/burnsheild-100x100.png",
   "Paragear Military Tourniquet": "images/Tournet para gear.PNG",
   "Finger Splints 2pc": "images/Finger splint 2pc.PNG",
   "Triangular Bandage": "images/triangular bandage.PNG",
   "Gauze Pads 50x50mm (20pc)": "images/gauze 50x50 20pc.PNG",
   "Gauze Pads 50x50mm (100pc)": "images/gauze 50x50 100.PNG",
   "Sterile Gauze 75x75mm (5pc)": "images/75x75 sterile 5pc.PNG",
-  "Kaolin Hemostatic Gauze": "images/hemostatic gauze.PNG",
   "Elastic Adhesive Bandage 5cm x 4.5m": "images/Athletic bandage.PNG",
   "Adhesive Bandage": "images/Elastic ad bandage.PNG",
   "50mm Bandage": "images/all sizes of bandages.PNG",
   "75mm Bandage": "images/all sizes of bandages.PNG",
   "100mm Bandage": "images/all sizes of bandages.PNG",
-  "All Stings Considered Sachet": "images/All Stings Considered Sachet.PNG",
   "Cooling Patch": "images/Cooling patch.PNG",
-  "All Stings Considered Box": "images/All Stings Considered Box.PNG",
   "Instant Ice Pack": "images/Ins ice pack.PNG",
   "Deep Freeze Gel 35g": "images/Deep Freeze Gel 35g.PNG",
   "Deep Heat Rub 35g": "images/Deep Heat Rub 35g.PNG",
@@ -807,6 +1095,7 @@ const imageMap = {
   "Panado paediatric syrup strawberry flavor": "images/Panado paediatric syrup.png",
   "16G Hypodermic Needles 100s box": "images/16G hypodermic needles.png",
   "18G Healthease Sterile Needles 100s box": "images/18G Healthease sterile needles.png",
+  "12 Pack Conforming Bandages": "images/12pack-conformingbandages.png",
   "Sterile Eye Pad Shield": "images/Sterile eye pad shield.png",
   "Rescue Blanket / singles": "images/Rescue Blanket.png",
   "Injuries On-The-Go Pack": "images/Injuries on the go pack.png",
@@ -816,7 +1105,6 @@ const imageMap = {
   "Rescue Universal Scissors Plus Holster (6 in 1 Multitool)": "images/Rescue uni scissors.PNG",
   "Plasterman - Non Woven Dressing 8x15cm": "images/Plasterman - Non Woven Dressing 8x15cm.png",
   "Breathable Dressing Pads (5pc) Approx 6x7cm": "images/Breathable Dressing Pads (5pc).PNG",
-  "Assorted Plasters Box 20pc (5 Different Sizes)": "images/assorted plasters.PNG",
   "Neon Plasters Box 40pc": "images/neon plaster.PNG",
   "5ml Syringe Luer Slip": "images/5ml Syringe Luer Slip single.PNG",
   "10ml Syringe Luer Slip": "images/10ml Syringe Luer Slip single.PNG",
@@ -829,6 +1117,7 @@ const imageMap = {
   "Healthease Nitrile Examination Gloves 100/box - Black": "images/Healthease Nitrile Examination Gloves 100box - Black.png",
   "Gloves Single Pair Latex Powder Free": "images/Gloves Single Pair Latex Powder Free.PNG",
   "Latex Gloves (20pc)": "images/Latex Gloves (20pc).PNG",
+  "Premium Gloves": "images/Premium-gloves.png",
   "Cotton Wool Balls (5pc)": "images/Cotton Wool Balls (5pc).PNG",
   "Cotton Earbuds (100pc)": "images/Cotton Earbuds (100pc).PNG",
   "Hi Care Medical Grade Nitrile Examination Gloves 100/box": "images/Nitrile Examination Gloves 100 box.PNG",
@@ -839,16 +1128,13 @@ const imageMap = {
   "Elastic Adhesive Bandage 2,5cm X 4,5m": "images/Adhesive Bandage 2.5cm x 4.5m.png",
   "Elastic TQ belt holder": "images/Elastic TQ belt holder.png",
   "Extra long Boo Boo Plaster - 12cm (singles)": "images/Extra long Boo Boo plaster - 12cm.png",
-  "First Aid Box (wall mount or hand-held)": "images/First aid box.png",
   "Non Woven Plaster 5cm x 5m": "images/Non woven plaster - 5cm x 5m.png",
   "Outdoor Aluminum Clips": "images/Outdoor Aluminum Clips.png",
   "Dressing Strips 10cm x 6cm (10pc)": "images/Smile-dressing.png",
   "Hypoallergenic Plasters 19x72mm (20pc)": "images/Smile-hypoallergenic.png",
   "Emergency eye wash bottle - 250ML with eye bath top": "images/Eye-wash.png",
   "Silicone eye bath (single)": "images/silicone-eye-bath.png",
-  "Silicone eye bath (pack of 10)": "images/silicone-eye-bath.png",
   "Eye wash ampoules 10ml sterile saline (single)": "images/eye-wash-ampoule.png",
-  "Eye wash ampoules 10ml sterile saline (pack of 5)": "images/eye-wash-ampoule.png",
   "Premium animal / anti-poisoning kit": "images/class-animal-kit.png",
   "Classic first aid kit": "images/classic-first-aid.png",
   "Magnetic glove / tissue box holder": "images/magnetic-glove-holder.png",
@@ -858,7 +1144,20 @@ const imageMap = {
   "Eye wash station + metal box + distilled water": "images/Eye-station.PNG",
   "Sodium chloride 0.9% 1L bottle": "images/Sodium-chloride.PNG",
   "Distilled water 1L bottle": "images/Distilled-water.PNG",
-  "Diamond texture - anti puncture gloves": "images/gloves-textured.png"
+  "Diamond texture - anti puncture gloves": "images/gloves-textured.png",
+  "NewGen Standing Light": "images/newgenstandinglight.png",
+  "Hilight 300 Lumens Headlamp": "images/hilight300.png",
+  "Nebo 550 Lumens Headlamp": "images/nedo-headlamp550.png",
+  "Apollo 700": "images/apollo700.png",
+  "Apollo 1200": "images/apollo1200.png",
+  "Apollo 2000": "images/apollo2000.png",
+  "Tactical Bag": "images/tacticalbag.png",
+  "Tactical First Aid Pouch (Empty)": "images/Tactical-pouch.png",
+  "Mini Knife": "images/miniknife.png",
+  "EMS Knife": "images/ems-knife.png",
+  "IFAK Tactical First Aid Kit": "images/IFAK.png",
+  "Burn Care Pack": "images/burncarepack.png",
+  "Regulation 3 First Aid Kit with Bag": "images/reg3-bag.png"
 };
 
 function getProductImage(productName){
@@ -882,6 +1181,11 @@ function filterProducts(){
     } else {
       filterByCategory(activeCategory);
     }
+    return;
+  }
+
+  if(activeCategory === 'all'){
+    renderAllProducts(query);
     return;
   }
   
@@ -912,7 +1216,8 @@ function getCategoryContainerId(cat){
     'tools': 'toolsList',
     'disinfectants': 'disinfectantsList',
     'plasters': 'plastersList',
-    'tattoo': 'tattooList'
+    'tactical': 'tacticalList',
+    'lighting': 'lightingList'
   };
   return map[cat];
 }
@@ -928,23 +1233,24 @@ function filterByCategory(category){
   activeCategory = category;
   searchInput.value = '';
   updateCategoryButtons();
+  document.getElementById('allProductsSection').style.display = category === 'all' ? 'block' : 'none';
   
   if(category === 'all'){
     renderAllProducts();
-  } else if(category === 'tattoo'){
-    // Hide all regular categories and show only tattoo
+  } else if(category === 'tactical'){
     allCategories.forEach(cat => {
       const containerId = getCategoryContainerId(cat);
-      const container = document.getElementById(containerId);
-      container.parentElement.style.display = 'none';
+      if(containerId){
+        document.getElementById(containerId).parentElement.style.display = 'none';
+      }
     });
-    document.getElementById('tattooSection').style.display = 'block';
-    renderProductCategory('tattoo', 'tattooList');
+    document.getElementById('tacticalSection').style.display = 'block';
+    renderProductCategory('tactical', 'tacticalList');
   } else if(category === 'pestcontrol'){
     // Show items relevant to pest control across their logical categories (no dedicated section)
     const pestNames = (productCategories['pestcontrol'] || []).map(p => p.name);
     allCategories.forEach(cat => {
-      if(cat === 'tattoo' || cat === 'pestcontrol') return;
+      if(cat === 'pestcontrol') return;
       const containerId = getCategoryContainerId(cat);
       const container = document.getElementById(containerId);
       const filtered = (productCategories[cat] || []).filter(p => pestNames.includes(p.name));
@@ -955,14 +1261,12 @@ function filterByCategory(category){
         container.parentElement.style.display = 'none';
       }
     });
-    document.getElementById('tattooSection').style.display = 'none';
   } else {
     allCategories.forEach(cat => {
       const containerId = getCategoryContainerId(cat);
       const container = document.getElementById(containerId);
       container.parentElement.style.display = cat === category ? 'block' : 'none';
     });
-    document.getElementById('tattooSection').style.display = 'none';
     renderProductCategory(category, getCategoryContainerId(category));
   }
 }
@@ -971,31 +1275,27 @@ function updateCategoryButtons(){
   const buttons = document.querySelectorAll('.category-btn');
   buttons.forEach(btn => {
     btn.classList.remove('active-cat');
-    btn.style.background = '#e2e8f0';
-    btn.style.color = '#334155';
   });
   
   const activeBtn = Array.from(buttons).find(btn => {
     const text = btn.textContent.trim().toLowerCase();
     const catMap = {
       'all': activeCategory === 'all',
-      '🎒 first aid kits': activeCategory === 'kits',
-      '🏃 on-the-go': activeCategory === 'onthego',
-      '📋 refills': activeCategory === 'refills',
-      '🚑 disposable & emergency': activeCategory === 'emergency',
-      '🔧 tools': activeCategory === 'tools',
-      '🐜 pest control': activeCategory === 'pestcontrol',
-      ' disinfectants': activeCategory === 'disinfectants',
-      '🩹 plasters': activeCategory === 'plasters',
-      '🎨 tattoo supplies': activeCategory === 'tattoo'
+      'first aid kits': activeCategory === 'kits',
+      'on-the-go': activeCategory === 'onthego',
+      'refills': activeCategory === 'refills',
+      'disposable & emergency': activeCategory === 'emergency',
+      'tools': activeCategory === 'tools',
+      'disinfectants': activeCategory === 'disinfectants',
+      'plasters': activeCategory === 'plasters',
+      'tactical supplies': activeCategory === 'tactical',
+      'lighting': activeCategory === 'lighting'
     };
     return catMap[text];
   });
   
   if(activeBtn){
     activeBtn.classList.add('active-cat');
-    activeBtn.style.background = '#0ea5a4';
-    activeBtn.style.color = '#ffffff';
   }
 }
 
@@ -1012,23 +1312,109 @@ function toggleCategory(header){
   products.classList.toggle('collapsed');
 }
 
-function renderProducts(products, containerId, categoryKey){
+const productDescriptionCopy = {
+  "Key Ring First Aid Kit":"A compact first-aid kit that keeps essential supplies close at hand on your key ring.",
+  "Animal First Aid Kit":"A practical first-aid kit for animal care. View contents for the included supplies.",
+  "Premium animal / anti-poisoning kit":"An animal-focused kit for first aid and poisoning-response preparedness. View contents for the included supplies.",
+  "Vehicle First Aid Kit":"Keep first-aid supplies organized and accessible while travelling. View contents for the included items.",
+  "Classic first aid kit":"A general-purpose first-aid kit for keeping everyday supplies together and ready when needed.",
+  "6 Man Boat First Aid Kit":"A boat first-aid kit for up to six people. View contents for the full item list.",
+  "Gun & Stab Wound First Aid Kit":"A trauma-focused first-aid kit for wound emergencies. View contents for the included items.",
+  "Hikers First Aid Kit":"A portable first-aid kit for hiking and outdoor trips. View contents for the included items.",
+  "Household First Aid Kit":"A home first-aid kit for keeping everyday care supplies organized. View contents for the included items.",
+  "ParaGear Tactical Pack - Basic (20 items)":"A tactical first-aid pack with 20 items for emergency preparedness.",
+  "Chemical/Acid PVC Bag spill kit":"A chemical and acid spill kit in a PVC bag, available in 25L, 45L, and 75L sizes.",
+  "Blood Spillage Kit":"A spill-response kit for blood spills. View contents for the included cleanup supplies.",
+  "Eye wash station + metal box + distilled water":"An eye-wash station with a metal storage box and a choice of distilled water or sodium chloride.",
+  "Travel On-The-Go Pack":"A portable pack with travel and first-aid essentials to keep close at hand while on the move.",
+  "Stings On-The-Go Pack":"A compact pack with supplies for stings when you're away from your main kit.",
+  "Eye Care On-The-Go Pack":"A portable eye-care pack for convenient access while travelling.",
+  "CPR On-The-Go Pack":"A portable pack with CPR-related supplies for on-the-go preparedness.",
+  "Injuries On-The-Go Pack":"A portable first-aid pack for common injuries while away from your main kit.",
+  "6 Man Boat Refill":"Replacement supplies for a six-person boat first-aid kit. View contents for the full list.",
+  "Regulation 3 First Aid Refills":"A refill pack to help restock a Regulation 3 first-aid kit. View contents for included supplies.",
+  "BLS Basic Jump Bag Refill":"A comprehensive BLS jump bag refill with emergency response and patient-care essentials. View contents for the full list.",
+  "Regulation 7 First Aid Refills":"A Regulation 7 refill pack to help keep your first-aid supplies stocked. Price on request."
+};
+
+function getProductDescription(product, categoryKey){
+  if(product.description) return product.description;
+  if(productDescriptionCopy[product.name]) return productDescriptionCopy[product.name];
+
+  const name = product.name.toLowerCase();
+  if(categoryKey === 'emergency'){
+    if(/bandage|dressing|gauze|plaster|eye pad/.test(name)){
+      return "A dressing supply for covering, securing, and supporting first-aid care.";
+    }
+    if(name.includes('glove')) return "Protective gloves for use in first-aid and care settings.";
+    if(name.includes('syringe')) return `${product.name} is a syringe supply for first-aid and clinical settings.`;
+    if(name.includes('needle')) return `${product.name} is a packaged needle supply for appropriate clinical use.`;
+    if(name.includes('cpr')) return "A CPR-related supply for emergency preparedness.";
+    if(name.includes('eye wash') || name.includes('eye pad')) return "An eye-care supply for first-aid kits and stations.";
+    if(name.includes('swab') || name.includes('wipe')) return "A cleansing supply for first-aid and care settings.";
+    if(name.includes('ice') || name.includes('cooling')) return "A cooling aid for first-aid and injury-care supplies.";
+    if(name.includes('burnshield')) return "A Burnshield product for burn-care supplies. Follow the directions on the packaging.";
+    if(name.includes('deep heat')) return "A warming rub for general muscle-care supplies. Follow the directions on the packaging.";
+    if(name.includes('panado')) return "Panado tablets for first-aid medicine stock. Follow the directions on the packaging.";
+    return `${product.name} is a practical supply to keep stocked for first-aid and emergency needs.`;
+  }
+  if(categoryKey === 'tools'){
+    if(name.includes('tweezers')) return "Tweezers for gripping and handling small items during first-aid tasks.";
+    if(name.includes('tourniquet')) return "A tourniquet for emergency first-aid preparedness.";
+    if(name.includes('splint')) return "A splint for supporting first-aid care for injuries.";
+    if(name.includes('thermometer')) return "A soft-tip digital thermometer for temperature checks.";
+    if(name.includes('scissors')) return "First-aid scissors for cutting dressings and other kit materials.";
+    if(name.includes('torch')) return "A compact torch for focused examination lighting.";
+    if(name.includes('clips')) return "Aluminum clips for first-aid and outdoor kit supplies.";
+    if(name.includes('holder')) return "A holder for keeping gloves or tissues neatly accessible.";
+    return `${product.name} is a practical tool for first-aid preparation and emergency response.`;
+  }
+  if(categoryKey === 'plasters'){
+    return `${product.name} is a dressing for covering and helping protect minor wounds.`;
+  }
+  if(categoryKey === 'disinfectants'){
+    if(name.includes('eye')) return "An eye-care supply or accessory for first-aid kits and stations.";
+    if(name.includes('water') || name.includes('sodium chloride')) return "A bottled water or saline supply for first-aid use.";
+    if(name.includes('cleanser')) return "A skin-cleansing product for first-aid and care settings.";
+    return `${product.name} is a hygiene and care supply for first-aid settings.`;
+  }
+  if(categoryKey === 'onthego'){
+    return `${product.name} keeps relevant first-aid supplies portable and close at hand.`;
+  }
+  if(categoryKey === 'refills'){
+    return `${product.name} helps replenish supplies and keep your first-aid kit stocked.`;
+  }
+  if(categoryKey === 'kits'){
+    return `${product.name} helps keep essential supplies organized and ready when needed.`;
+  }
+  return `${product.name} is a practical supply for first-aid and emergency preparedness.`;
+}
+
+function renderProducts(products, containerId, categoryKey, productEntries = null){
   const container = document.getElementById(containerId);
-  const isOnTheGo = containerId.includes('onthego') || categoryKey === 'onthego';
-  const isEmergency = containerId.includes('emergency') || categoryKey === 'emergency';
-  const isRefill = containerId.includes('refill') || categoryKey === 'refills';
-  const isKit = containerId.includes('kits') || categoryKey === 'kits';
-  const isPlaster = containerId.includes('plasters') || categoryKey === 'plasters';
+  if(!products || products.length === 0){
+    container.innerHTML = `<div class="empty-category"><strong>More products coming soon.</strong><br>Items for this category will appear here when supplied.</div>`;
+    return;
+  }
+  const entries = productEntries || products.map((product, index) => ({product, categoryKey, index}));
   
-  container.innerHTML = products.map((p, idx) => {
-    const productId = `${containerId}-${idx}`;
+  container.innerHTML = entries.map((entry, displayIndex) => {
+    const p = entry.product;
+    const productCategory = entry.categoryKey;
+    const productIndex = entry.index;
+    const isOnTheGo = productCategory === 'onthego';
+    const isEmergency = productCategory === 'emergency';
+    const isRefill = productCategory === 'refills';
+    const isKit = productCategory === 'kits';
+    const isPlaster = productCategory === 'plasters';
+    const productId = `${containerId}-${displayIndex}`;
     let priceDisplay = p.onRequest ? "Price on Request" : `R${p.price.toFixed(2)}`;
     // If there's a priceRange, show the range
     if(p.priceRange){
       const prices = Object.values(p.priceRange);
       const minPrice = Math.min(...prices);
       const maxPrice = Math.max(...prices);
-      priceDisplay = `R${minPrice}-R${maxPrice}`;
+      priceDisplay = `R${minPrice.toFixed(2)}-R${maxPrice.toFixed(2)}`;
     }
    
     const imageUrl = getProductImage(p.name);
@@ -1038,34 +1424,43 @@ function renderProducts(products, containerId, categoryKey){
     if(isRefill) productClass += ' refill-item';
     if(isKit) productClass += ' kit-item';
     if(isPlaster) productClass += ' plaster-item';
+    productClass += ' product-row';
     let productHTML = `
-      <div class="${productClass}" data-category="${categoryKey}" data-idx="${idx}" style="position:relative;padding-top:8px">
+      <div class="${productClass}" data-category="${productCategory}" data-idx="${productIndex}" style="position:relative;padding-top:8px">
         <img src="${imageUrl}" alt="${p.name}">
-        <h4>${p.name}</h4>
+        <div class="product-details">
+        <h4>${p.name}</h4>`;
+    productHTML += `<div class="product-specs">`;
+    if(p.lumens) productHTML += `<span class="product-spec">${p.lumens} lumens</span>`;
+    if(p.runtime) productHTML += `<span class="product-spec">${p.runtime}</span>`;
+    productHTML += `</div>`;
+    productHTML += `<p class="product-description">${getProductDescription(p, productCategory)}</p>`;
+    productHTML += `
         <strong id="${productId}-price">${priceDisplay}</strong>`;
     
     if(p.options && p.options.length > 0){
       productHTML += `
-        <select id="${productId}-select" data-name="${p.name.replace(/"/g,'&quot;')}" onchange="onOptionChange('${productId}','${categoryKey}')" style="width:100%;padding:8px;border:1px solid #e2e8f0;border-radius:6px;margin-top:10px">
+        <select id="${productId}-select" data-name="${p.name.replace(/"/g,'&quot;')}" onchange="onOptionChange('${productId}','${productCategory}')" style="width:100%;padding:8px;border:1px solid #e2e8f0;border-radius:6px;margin-top:10px">
           <option value="">Choose ${p.optionLabel || "Option"}...</option>`;
       p.options.forEach(opt => {
-        const optPrice = p.priceRange && p.priceRange[opt] ? ` — R${p.priceRange[opt]}` : '';
+        const optPrice = p.priceRange && p.priceRange[opt] ? ` — R${p.priceRange[opt].toFixed(2)}` : '';
         productHTML += `<option value="${opt}">${opt}${optPrice}</option>`;
       });
       productHTML += `</select>`;
     }
     
     if(!p.onRequest){
-      productHTML += `<button class="btn" id="btn-${productId}" onclick="addToCartWithOption('${categoryKey}', ${idx}, '${p.name}')">Add to Cart</button>`;
+      productHTML += `<button class="btn" id="btn-${productId}" onclick="addToCartWithOption('${productCategory}', ${productIndex}, '${p.name}', '${productId}')">Add to Cart</button>`;
     } else {
       productHTML += `<button class="btn" onclick="alert('Please contact us for pricing')">Inquire</button>`;
     }
 
     // Show description button for kits, refills and on-the-go
     if(isKit || isRefill || isOnTheGo){
-      productHTML += `<button class="desc-btn" onclick="showItemModal('${categoryKey}', ${idx})" style="position:absolute;top:8px;right:8px;background:rgba(14,165,164,0.85);color:#ffffff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600">whats inside</button>`;
+      productHTML += `<button class="desc-btn" onclick="showItemModal('${productCategory}', ${productIndex})" style="position:absolute;top:18px;right:18px;background:rgba(23,51,58,0.92);color:#ffffff;border:none;padding:7px 9px;border-radius:6px;cursor:pointer;font-weight:700;font-size:0.72rem">View contents</button>`;
     }
     
+    productHTML += `</div>`;
     productHTML += `</div>`;
     return productHTML;
   }).join("");
@@ -1085,25 +1480,36 @@ function onOptionChange(productId, categoryKey){
   if(priceEl) priceEl.textContent = display;
 }
 
-function renderAllProducts(){
-  // Show all regular categories, hide tattoo
+function renderAllProducts(query = ''){
+  const entries = [];
+  const seenProducts = new Set();
+
   allCategories.forEach(cat => {
-    if(cat !== 'tattoo'){
-      const containerId = getCategoryContainerId(cat);
-      const container = document.getElementById(containerId);
-      container.parentElement.style.display = 'block';
-    }
+    const containerId = getCategoryContainerId(cat);
+    const container = document.getElementById(containerId);
+    container.parentElement.style.display = 'none';
+
+    (productCategories[cat] || []).forEach((product, index) => {
+      if(seenProducts.has(product.name) || !product.name.toLowerCase().includes(query)) return;
+      seenProducts.add(product.name);
+      entries.push({product, categoryKey:cat, index});
+    });
   });
-  document.getElementById('tattooSection').style.display = 'none';
-  
-  renderProductCategory('kits', 'kitsList');
-  renderProductCategory('onthego', 'onTheGoList');
-  renderProductCategory('refills', 'refillsList');
-  renderProductCategory('emergency', 'emergencyList');
-  renderProductCategory('tools', 'toolsList');
-  // pestcontrol has no dedicated main section; its items are shown within their logical categories
-  renderProductCategory('disinfectants', 'disinfectantsList');
-  renderProductCategory('plasters', 'plastersList');
+
+  entries.sort((a, b) => {
+    const priceA = Number.isFinite(a.product.price) ? a.product.price : Number.POSITIVE_INFINITY;
+    const priceB = Number.isFinite(b.product.price) ? b.product.price : Number.POSITIVE_INFINITY;
+    return priceA - priceB || a.product.name.localeCompare(b.product.name);
+  });
+
+  const allSection = document.getElementById('allProductsSection');
+  allSection.style.display = 'block';
+  const allProductsList = document.getElementById('allProductsList');
+  if(entries.length === 0){
+    allProductsList.innerHTML = `<div class="empty-category"><strong>No products matched your search.</strong></div>`;
+    return;
+  }
+  renderProducts(entries.map(entry => entry.product), 'allProductsList', 'all', entries);
 }
 
 function renderProductCategory(categoryKey, containerId){
@@ -1111,14 +1517,14 @@ function renderProductCategory(categoryKey, containerId){
   renderProducts(products, containerId, categoryKey);
 }
 
-function addToCartWithOption(categoryKey, idx, name){
+function addToCartWithOption(categoryKey, idx, name, productIdOverride){
   // find product by name to handle filtered lists where idx may not match original index
   const product = (productCategories[categoryKey] || []).find(p => p.name === name) || productCategories[categoryKey][idx];
   const price = product.price;
   const priceRange = product.priceRange;
   
   const containerId = getCategoryContainerId(categoryKey);
-  const productId = `${containerId}-${idx}`;
+  const productId = productIdOverride || `${containerId}-${idx}`;
   const btn = document.getElementById(`btn-${productId}`);
   if(btn){
     const originalText = btn.textContent;
@@ -1157,7 +1563,7 @@ function addToCartWithOption(categoryKey, idx, name){
   
   const ex = cart.find(x => x.name === cartItemName);
   if(ex) ex.qty++;
-  else cart.push({name: cartItemName, price: itemPrice, qty: 1});
+  else cart.push({name: cartItemName, price: itemPrice, qty:1});
   
   renderCart();
   openCart();
@@ -1185,19 +1591,56 @@ function renderCart(){
     </div>`;
   }).join("");
 
-  const delivery = subtotal >= 850 ? 0 : 0; // Delivery cost handled manually for under 850
-  const total = subtotal;
+  const selectedDelivery = getSelectedDeliveryMethod();
+  const deliveryCost = calculateDeliveryCost(selectedDelivery, subtotal);
+  const total = subtotal + (deliveryCost === null ? 0 : deliveryCost);
 
   document.getElementById('subtotal').textContent = subtotal.toFixed(2);
-  const deliveryLine = document.getElementById('deliveryLine');
-  if (subtotal >= 850) {
-    deliveryLine.style.display = 'block';
-  } else {
-    deliveryLine.style.display = 'none';
-  }
+  document.getElementById('deliveryAmount').textContent = deliveryCost === null
+    ? 'Select at checkout'
+    : (deliveryCost === 0 ? 'FREE' : `R${deliveryCost.toFixed(2)}`);
   totalEl.textContent = total.toFixed(2);
-  warningEl.textContent = total < MIN_ORDER ? `Minimum order is R${MIN_ORDER}` : "";
-  warningEl.textContent = total < MIN_ORDER ? `Minimum order is R${MIN_ORDER}` : "";
+  warningEl.textContent = subtotal < MIN_ORDER ? `Minimum order is R${MIN_ORDER}` : "";
+}
+
+function getSelectedDeliveryMethod(){
+  return document.querySelector('input[name="delivery"]:checked')?.value || '';
+}
+
+function calculateDeliveryCost(deliveryMethod, subtotal){
+  if(deliveryMethod === 'pickup') return 0;
+  if(deliveryMethod !== 'pudo' && deliveryMethod !== 'door') return null;
+  if(subtotal > FREE_DELIVERY_THRESHOLD) return 0;
+  return deliveryMethod === 'pudo' ? PUDO_DELIVERY_FEE : DOOR_DELIVERY_FEE;
+}
+
+function updateDeliverySelection(){
+  const deliveryMethod = getSelectedDeliveryMethod();
+  const doorAddressFields = document.getElementById('doorAddressFields');
+  const pudoLockerField = document.getElementById('pudoLockerField');
+  const address = document.getElementById('deliveryAddress');
+  const postal = document.getElementById('deliveryPostal');
+  const locker = document.getElementById('pudoLocker');
+  const estimate = document.getElementById('deliveryEstimate');
+
+  doorAddressFields.style.display = deliveryMethod === 'door' ? 'block' : 'none';
+  pudoLockerField.style.display = deliveryMethod === 'pudo' ? 'block' : 'none';
+  address.required = deliveryMethod === 'door';
+  postal.required = deliveryMethod === 'door';
+  locker.required = deliveryMethod === 'pudo';
+
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const deliveryCost = calculateDeliveryCost(deliveryMethod, subtotal);
+  if(deliveryCost === null){
+    estimate.textContent = 'Choose a delivery method to see the fee.';
+  } else if(deliveryMethod === 'pickup'){
+    estimate.textContent = 'Pick-up has no delivery fee.';
+  } else if(deliveryCost === 0){
+    estimate.textContent = 'Free delivery on orders over R4,000.';
+  } else {
+    estimate.textContent = `Delivery fee: R${deliveryCost.toFixed(2)}.`;
+  }
+  renderCart();
 }
 
 function increaseQty(idx){
@@ -1217,9 +1660,10 @@ function removeFromCart(idx){
 }
 
 function openDeliveryForm(){
-  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
-  if(total<MIN_ORDER){warningEl.textContent=`Minimum order is R${MIN_ORDER}`;return;}
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  if(subtotal<MIN_ORDER){warningEl.textContent=`Minimum order is R${MIN_ORDER}`;return;}
   document.getElementById('deliveryModal').style.display='flex';
+  updateDeliverySelection();
 }
 
 function closeDeliveryForm(){
@@ -1419,37 +1863,11 @@ const contentsMap = {
     description: "Tactical pack contents."
   },
 
-  "Emergency Roadside Kit - Small (33 items)": {
-    items: [
-      {name: "Conforming Bandage 50mm", qty: 1},
-      {name: "Burns Dressing 10x10cm", qty: 1},
-      {name: "CPR Mouth Piece", qty: 1},
-      {name: "Eye Drop Vials 0.4ml", qty: 2},
-      {name: "First Aid Dressing No. 2", qty: 1},
-      {name: "First Aid Dressing No. 3", qty: 1},
-      {name: "Gauze Swabs 75x75mm Sterile 5's", qty: 1},
-      {name: "Gentian Violet 20ml", qty: 1},
-      {name: "Examination Gloves (Pair)", qty: 1},
-      {name: "Fabric Plaster Strips", qty: 10},
-      {name: "Safety Pins 12's", qty: 1},
-      {name: "First Aid Scissors 10cm", qty: 1},
-      {name: "Triangular Bandage Disposable", qty: 2},
-      {name: "Metal First Aid Tweezer", qty: 1},
-      {name: "Antiseptic Solution 50ml", qty: 1},
-      {name: "Jumper Cables", qty: 1},
-      {name: "Tow Rope", qty: 1},
-      {name: "Tyre Weld", qty: 1},
-      {name: "Q20 Spray 150g", qty: 1}
-    ],
-    description: "Roadside emergency kit contents."
-  },
-
   "Stings On-The-Go Pack": {
     items: [
       {name: "Sting-Bee-Gone", qty: 1},
       {name: "Tweezers Stainless Steel", qty: 1},
       {name: "Antiseptic Cleansing Wipes", qty: 5},
-      {name: "Assorted Plasters Box 20pc (5 Different Sizes)", qty: 5},
       {name: "Instant Ice Pack", qty: 1},
       {name: "Crepe Bandage 75mm", qty: 2},
       {name: "Gloves Single Pair Latex Powder Free", qty: 1}
@@ -1516,13 +1934,58 @@ const contentsMap = {
     description: "Regulation 3 First Aid refill contents."
   },
 
-  "First Aid Box (wall mount or hand-held)": {
+  "BLS Basic Jump Bag Refill": {
     items: [
-      {name: "Keys for the box", qty: 2},
-      {name: "screws for wallmount", qty: 2},
+      {name: "Elastic Adhesive Plaster Roll 25mm", qty: 1},
+      {name: "Antiseptic Solution 100ml", qty: 1},
+      {name: "Burns Dressing 10cm x 10cm", qty: 2},
+      {name: "Alcohol Swabs (Singles)", qty: 20},
+      {name: "Conforming Bandage 75mm", qty: 4},
+      {name: "Conforming Bandage 100mm", qty: 4},
+      {name: "Blood Lancets - Twist Type", qty: 20},
+      {name: "BP Meter Aneroid", qty: 1},
+      {name: "Crepe Bandages 50mm", qty: 2},
+      {name: "Cottonwool Roll 50g", qty: 1},
+      {name: "CPR Mouth Piece", qty: 2},
+      {name: "Metal Tweezer", qty: 1},
+      {name: "Gauze Swabs 50mm x 50mm Non Sterile (100)", qty: 1},
+      {name: "Gauze Swabs 100mm x 100mm Non-Sterile (5's)", qty: 2},
+      {name: "Examination Gloves (Pairs)", qty: 4},
+      {name: "First Aid Dressing No. 3", qty: 2},
+      {name: "First Aid Dressing No. 5", qty: 2},
+      {name: "Paper Tape 25mm x 3m", qty: 2},
+      {name: "Plaster Strips", qty: 20},
+      {name: "Conforming Bandages 50mm", qty: 4},
+      {name: "Rescue Scissors 19cm", qty: 1},
+      {name: "Digital Thermometer", qty: 1},
+      {name: "Triangular Bandages N/W", qty: 4},
+      {name: "Trauma Pad 10cm x 10cm", qty: 2},
+      {name: "Trauma Pad 10cm x 20cm", qty: 2},
+      {name: "Guedel Airways Assorted", qty: 8},
+      {name: "Glucogel Sachet", qty: 1},
+      {name: "Linen Savers (Singles)", qty: 2},
+      {name: "Maternity Pads", qty: 2},
+      {name: "Rescue/Space Blanket", qty: 2},
+      {name: "Mucous Extractors", qty: 1},
+      {name: "Nasal Cannula - Adult", qty: 1},
+      {name: "Nasal Cannula - Child", qty: 1},
+      {name: "Nebulizer Masks - Adult", qty: 1},
+      {name: "Nebulizer Masks - Child", qty: 1},
+      {name: "Venturi Masks 40% - Adult", qty: 1},
+      {name: "Venturi Masks 40% - Child", qty: 1},
+      {name: "Paper Towels", qty: 1},
+      {name: "Bio-Hazard Bag", qty: 1},
+      {name: "Pupil Torch", qty: 1},
+      {name: "Resuscitaor PVC - Adult", qty: 1},
+      {name: "Safety Goggles", qty: 1},
+      {name: "Dual Head Budget Stethoscope", qty: 1},
+      {name: "Suction Catheter with Control", qty: 3},
+      {name: "Umbilical Cord Clamps", qty: 4},
+      {name: "Wooden Tongue Depressors", qty: 10},
+      {name: "Yankaur Suction Nozzles", qty: 2}
     ],
-    description: "This is the box only, without contents. Suitable for wall mounting or hand-held use. Please note that the box does not include any first aid items, it's just the container to hold your supplies."
-    },
+    description: "BLS Basic Jump Bag refill contents."
+  },
 
   "Blood Spillage Kit": {
     items: [
@@ -1559,10 +2022,10 @@ function showItemModal(categoryKey, idx){
       listEl.appendChild(row);
     });
     countEl.textContent = `Total items: ${total}`;
-    descEl.textContent = info.description || '';
+    descEl.textContent = getProductDescription(product, categoryKey);
   } else {
     countEl.textContent = '';
-    descEl.textContent = info && info.description ? info.description : 'Contents list will be available soon.';
+    descEl.textContent = getProductDescription(product, categoryKey);
   }
 
   // store current modal product for add-to-cart
@@ -1621,13 +2084,15 @@ function downloadPriceList(){
 
   // Category mapping for display
   const categoryNames = {
-    'kits': '🎒 First Aid Kits',
-    'onthego': '🏃 On-The-Go Packs',
-    'refills': '📋 First Aid Refills',
-    'emergency': '🚑 Disposable & Emergency',
-    'tools': '🔧 Tools & Instruments',
-    'disinfectants': '🧼 Disinfectants',
-    'plasters': '🩹 Plasters'
+    'kits': 'First Aid Kits',
+    'onthego': 'On-The-Go Packs',
+    'refills': 'First Aid Refills',
+    'emergency': 'Disposable & Emergency',
+    'tools': 'Tools & Instruments',
+    'disinfectants': 'Disinfectants',
+    'plasters': 'Plasters',
+    'tactical': 'Tactical Supplies',
+    'lighting': 'Lighting'
   };
 
   // Iterate through categories
@@ -1714,25 +2179,42 @@ function isMnandiArea(postal,area){
 function submitDelivery(){
   const name=document.getElementById('deliveryName').value.trim();
   const phone=document.getElementById('deliveryPhone').value.trim();
-  const address=document.getElementById('deliveryAddress').value.trim();
-  const postal=document.getElementById('deliveryPostal').value.trim();
-  const area=document.getElementById('deliveryArea').value.trim();
-  const delivery=document.querySelector('input[name="delivery"]:checked')?.value;
+  const delivery=getSelectedDeliveryMethod();
+  const address=delivery === 'door' ? document.getElementById('deliveryAddress').value.trim() : '';
+  const postal=delivery === 'door' ? document.getElementById('deliveryPostal').value.trim() : '';
+  const area=delivery === 'door' ? document.getElementById('deliveryArea').value.trim() : '';
+  const pudoLocker=delivery === 'pudo' ? document.getElementById('pudoLocker').value.trim() : '';
   const warning=document.getElementById('deliveryWarning');
 
   warning.textContent='';
-  if(!name||!phone||!address||!postal||!delivery){
-    warning.textContent='Please fill all required fields';
+  if(!name||!phone||!delivery){
+    warning.textContent='Please enter your name and phone number, and choose a delivery method.';
+    return;
+  }
+  if(delivery === 'door' && (!address || !postal)){
+    warning.textContent='Please enter the street address and postal code for door delivery.';
+    return;
+  }
+  if(delivery === 'pudo' && !pudoLocker){
+    warning.textContent='Please enter the closest Courier Guy PUDO Locker.';
+    return;
+  }
+  if(delivery !== 'pickup' && delivery !== 'pudo' && delivery !== 'door'){
+    warning.textContent='Please choose a delivery method.';
     return;
   }
 
   const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
-  const deliveryCost = subtotal >= 850 ? 0 : deliveryFee;
+  const deliveryCost = calculateDeliveryCost(delivery, subtotal);
+  if(deliveryCost === null){
+    warning.textContent='Please choose a valid delivery method.';
+    return;
+  }
   const finalTotal = subtotal + deliveryCost;
 
   // Check minimum order
-  if(finalTotal<80){
-    warning.textContent='Minimum order is R80. Current total: R'+finalTotal.toFixed(2);
+  if(subtotal < MIN_ORDER){
+    warning.textContent='Minimum order is R80. Current subtotal: R'+subtotal.toFixed(2);
     warning.style.color='#ef4444';
     return;
   }
@@ -1742,15 +2224,14 @@ function submitDelivery(){
   warning.style.color='#0ea5a4';
 
   // Prepare delivery text
+  const deliveryChargeText = deliveryCost === 0 ? 'FREE' : `R${deliveryCost.toFixed(2)}`;
   let deliveryText = '';
   if(delivery === 'pickup'){
-    deliveryText = '📍 PICK-UP (Free) - 924 London Lane, Knoppieslaagte';
+    deliveryText = 'PICK-UP (Free) - 924 London Lane, Knoppieslaagte';
+  } else if(delivery === 'pudo'){
+    deliveryText = `COURIER GUY PUDO LOCKER (${deliveryChargeText}) - ${pudoLocker}`;
   } else {
-    if (subtotal >= 850) {
-      deliveryText = '🚚 DELIVERY (FREE)';
-    } else {
-      deliveryText = '🚚 DELIVERY (Price to be discussed via WhatsApp)';
-    }
+    deliveryText = `DOOR DELIVERY (${deliveryChargeText})`;
   }
 
   // Prepare data for backend
@@ -1806,6 +2287,7 @@ function checkout(){
 
 renderAllProducts();
 updateCategoryButtons();
+updateDeliverySelection();
 
 </script>
 
